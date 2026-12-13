@@ -75,7 +75,7 @@ for key, value in defaults.items():
 # ==========================================
 # URUTAN HARUS SAMA DENGAN CLASS INDEX SAAT TRAINING
 class_names = [
-    '1000', '10000', '100000', '2000', '20000', '5000', '50000'
+    '1000', '10000', '100000', '2000', '20000', '5000', '50000', 'indonesian-rupiah-dataset-main'
 ]
 
 suara_nominal = {
