@@ -17,7 +17,7 @@ st.set_page_config(
 )
 
 # ==========================================
-# 2. DESAIN TAMPILAN (LIGHT MODE / TEMA TERANG)
+# 2. DESAIN TAMPILAN (AKSESIBILITAS & KONTRAS TINGGI)
 # ==========================================
 st.markdown("""
 <style>
@@ -25,90 +25,55 @@ st.markdown("""
 html, body, [class*="css"] { font-family: 'Poppins', sans-serif; }
 
 /* Background Putih Bersih */
-.stApp { 
-    background-color: #f8fafc; 
-    color: #1e293b; 
-}
+.stApp { background-color: #f8fafc; color: #0f172a; }
 
-/* Warna Judul */
-h1, h2, h3 { 
-    color: #0f172a !important; 
-    font-weight: 700;
-}
+/* Teks Judul Tebal dan Jelas */
+h1, h2, h3 { color: #0f172a !important; font-weight: 700; }
 
 /* Sidebar Terang */
-[data-testid="stSidebar"] { 
-    background-color: #ffffff !important; 
-    border-right: 1px solid #e2e8f0;
-}
+[data-testid="stSidebar"] { background-color: #ffffff !important; border-right: 1px solid #cbd5e1; }
 
-/* Kotak Notifikasi */
-.stAlert { 
-    border-radius: 12px; 
-    border-left: 5px solid #10b981; 
-    background-color: #ecfdf5 !important; 
-    color: #065f46;
-}
+/* Kotak Notifikasi Kontras */
+.stAlert { border-radius: 12px; border-left: 5px solid #0ea5e9; background-color: #f0f9ff !important; color: #0369a1; }
 
-/* Tombol Utama (Warna Biru Toska) */
+/* TOMBOL BESAR (RAMAH TUNANETRA) */
 .stButton > button {
     background: linear-gradient(90deg, #0ea5e9 0%, #0284c7 100%); 
-    color: white; 
-    border-radius: 30px; 
-    border: none;
-    min-height: 55px; 
-    font-size: 18px; 
-    font-weight: 600; 
-    box-shadow: 0 4px 15px rgba(14, 165, 233, 0.3); 
-    transition: all 0.3s ease;
+    color: white; border-radius: 50px; border: none;
+    min-height: 70px; font-size: 22px; font-weight: 700; 
+    box-shadow: 0 4px 15px rgba(14, 165, 233, 0.4); transition: all 0.3s ease;
+    width: 100%;
 }
-.stButton > button:hover { 
-    transform: translateY(-3px); 
-    box-shadow: 0 8px 20px rgba(14, 165, 233, 0.5); 
-    color: white; 
-}
+.stButton > button:hover { transform: translateY(-3px); box-shadow: 0 8px 25px rgba(14, 165, 233, 0.6); color: white; }
 
-/* Kotak Upload File */
-[data-testid="stFileUploader"] {
-    border: 2px dashed #cbd5e1;
-    border-radius: 15px;
-    background-color: #ffffff;
-    padding: 10px;
-}
+/* Tombol Khusus Audio (Lebih Kecil) */
+button[kind="secondary"] { min-height: 50px !important; font-size: 18px !important; }
 
-/* Desain Kustom */
-.hero-section { 
-    text-align: center; 
-    padding: 40px 20px; 
-    background: #ffffff; 
-    border-radius: 20px; 
-    margin-bottom: 30px; 
-    box-shadow: 0 4px 20px rgba(0,0,0,0.05);
-    border: 1px solid #e2e8f0;
-}
-.hero-title { font-size: 42px; font-weight: 700; color: #0f172a; margin-bottom: 10px; }
-.hero-subtitle { font-size: 18px; color: #64748b; }
+/* Kotak Upload */
+[data-testid="stFileUploader"] { border: 2px dashed #94a3b8; border-radius: 15px; background-color: #ffffff; padding: 10px; }
 
-.feature-box { 
-    background: #ffffff; padding: 25px; border-radius: 15px; text-align: center; 
-    border: 1px solid #e2e8f0; height: 100%; box-shadow: 0 2px 10px rgba(0,0,0,0.02);
-}
-.feature-icon { font-size: 40px; margin-bottom: 15px; }
-.feature-title { font-size: 18px; font-weight: 600; color: #0f172a; margin-bottom: 10px; }
-.feature-desc { font-size: 14px; color: #64748b; }
+/* HERO SECTION */
+.hero-section { text-align: center; padding: 40px 20px; background: #ffffff; border-radius: 20px; margin-bottom: 30px; box-shadow: 0 4px 20px rgba(0,0,0,0.05); border: 1px solid #e2e8f0; }
+.hero-title { font-size: 46px; font-weight: 700; color: #0f172a; margin-bottom: 10px; }
+.hero-subtitle { font-size: 20px; color: #475569; }
 
-/* Kartu Hasil Deteksi */
-.result-card { 
-    background: #ffffff; padding: 30px; border-radius: 20px; 
-    border: 2px solid #0ea5e9; text-align: center; 
-    box-shadow: 0 10px 30px rgba(14, 165, 233, 0.15); margin-top: 20px; 
-}
-.nominal-text { font-size: 56px; font-weight: 700; color: #0284c7; margin: 10px 0; }
+/* KARTU FITUR */
+.feature-box { background: #ffffff; padding: 25px; border-radius: 15px; text-align: center; border: 1px solid #e2e8f0; height: 100%; }
+.feature-icon { font-size: 45px; margin-bottom: 15px; }
+.feature-title { font-size: 20px; font-weight: 700; color: #0f172a; margin-bottom: 10px; }
+.feature-desc { font-size: 16px; color: #475569; }
 
-.footer { 
-    text-align: center; padding: 40px 0 20px 0; color: #94a3b8; font-size: 14px; 
-    border-top: 1px solid #e2e8f0; margin-top: 50px; 
-}
+/* KARTU HASIL DETEKSI (FOKUS UTAMA) */
+.result-card { background: #ffffff; padding: 40px 20px; border-radius: 25px; border: 4px solid #0ea5e9; text-align: center; box-shadow: 0 15px 40px rgba(14, 165, 233, 0.2); margin-top: 30px; }
+.nominal-text { font-size: 72px; font-weight: 800; color: #0284c7; margin: 10px 0; line-height: 1.1; }
+.icon-uang { font-size: 60px; margin-bottom: 10px; }
+
+/* METRIK RINGKASAN */
+.metric-card { background: #ffffff; padding: 25px; border-radius: 15px; border: 2px solid #e2e8f0; text-align: center; box-shadow: 0 4px 15px rgba(0,0,0,0.03); }
+.metric-label { font-size: 18px; color: #64748b; font-weight: 600; margin-bottom: 10px; }
+.metric-value { font-size: 36px; color: #0ea5e9; font-weight: 700; }
+
+.footer { text-align: center; padding: 40px 0 20px 0; color: #64748b; font-size: 16px; border-top: 1px solid #cbd5e1; margin-top: 50px; }
 </style>
 """, unsafe_allow_html=True)
 
@@ -198,13 +163,13 @@ def prediksi_uang(image):
 # ==========================================
 if not st.session_state.mulai:
     st.markdown("<div style='text-align:center; margin-top:100px;'>", unsafe_allow_html=True)
-    st.markdown("<h1 style='font-size:50px; color:#0ea5e9;'>♿ SmartMoney</h1>", unsafe_allow_html=True)
-    st.markdown("<p style='font-size:20px; color:#64748b;'>Asisten Pintar Pengenal Nominal Uang Kertas</p>", unsafe_allow_html=True)
+    st.markdown("<h1 style='font-size:60px; color:#0ea5e9;'>♿ SmartMoney</h1>", unsafe_allow_html=True)
+    st.markdown("<p style='font-size:24px; color:#475569;'>Asisten Pintar Pengenal Nominal Uang Kertas</p>", unsafe_allow_html=True)
     st.markdown("</div>", unsafe_allow_html=True)
     
     col1, col2, col3 = st.columns([1, 2, 1])
     with col2:
-        if st.button("🔊 MULAI APLIKASI & DENGARKAN INSTRUKSI", use_container_width=True):
+        if st.button("🔊 MULAI & DENGARKAN INSTRUKSI", use_container_width=True):
             teks = "Selamat datang di SmartMoney. Aplikasi ini akan membantu Anda mengenali nominal uang kertas. Silakan pilih metode foto atau unggah gambar. Tekan tombol proses deteksi, dan aplikasi akan membacakan hasilnya untuk Anda."
             st.session_state.audio_pembuka = buat_audio(teks)
             st.session_state.mulai = True
@@ -244,40 +209,18 @@ st.markdown("### ⚙️ Bagaimana Cara Kerjanya?")
 col_f1, col_f2, col_f3 = st.columns(3)
 
 with col_f1:
-    st.markdown("""
-    <div class="feature-box">
-        <div class="feature-icon">📸</div>
-        <div class="feature-title">1. Ambil Gambar</div>
-        <div class="feature-desc">Gunakan kamera langsung atau unggah foto uang dari galeri Anda.</div>
-    </div>
-    """, unsafe_allow_html=True)
-
+    st.markdown("<div class='feature-box'><div class='feature-icon'>📸</div><div class='feature-title'>1. Ambil Gambar</div><div class='feature-desc'>Gunakan kamera langsung atau unggah foto uang dari galeri Anda.</div></div>", unsafe_allow_html=True)
 with col_f2:
-    st.markdown("""
-    <div class="feature-box">
-        <div class="feature-icon">🧠</div>
-        <div class="feature-title">2. Sistem Memproses</div>
-        <div class="feature-desc">Aplikasi akan menganalisis pola dan nominal pada uang.</div>
-    </div>
-    """, unsafe_allow_html=True)
-
+    st.markdown("<div class='feature-box'><div class='feature-icon'>🧠</div><div class='feature-title'>2. Sistem Memproses</div><div class='feature-desc'>Aplikasi akan menganalisis pola dan nominal pada uang.</div></div>", unsafe_allow_html=True)
 with col_f3:
-    st.markdown("""
-    <div class="feature-box">
-        <div class="feature-icon">🔊</div>
-        <div class="feature-title">3. Dengar Hasilnya</div>
-        <div class="feature-desc">Nominal uang akan dibacakan secara otomatis melalui suara.</div>
-    </div>
-    """, unsafe_allow_html=True)
+    st.markdown("<div class='feature-box'><div class='feature-icon'>🔊</div><div class='feature-title'>3. Dengar Hasilnya</div><div class='feature-desc'>Nominal uang akan dibacakan secara otomatis melalui suara.</div></div>", unsafe_allow_html=True)
 
-st.write("")
 st.write("")
 
 # ==========================================
 # 9. AREA UPLOAD & KAMERA
 # ==========================================
 st.markdown("### 🔍 Mulai Pindai Uang")
-
 sumber = st.radio("Pilih sumber gambar:", ["Kamera Langsung", "Upload dari Galeri"], horizontal=True)
 
 gambar_input = None
@@ -287,7 +230,7 @@ else:
     gambar_input = st.file_uploader("Seret & letakkan gambar uang di sini, atau klik untuk memilih", type=["jpg", "jpeg", "png"])
 
 # ==========================================
-# 10. PROSES DETEKSI & HASIL
+# 10. PROSES DETEKSI & HASIL (FOKUS UTAMA)
 # ==========================================
 if gambar_input is not None:
     try:
@@ -305,8 +248,7 @@ if gambar_input is not None:
             st.image(image, caption="Gambar yang dipindai", use_container_width=True)
 
         with col2:
-            st.write("Gambar siap diproses.")
-            if st.button("🚀 PROSES DETEKSI SEKARANG", use_container_width=True, type="primary"):
+            if st.button("🚀 PROSES DETEKSI", use_container_width=True, type="primary"):
                 with st.spinner("Sedang menganalisis..."):
                     nominal, confidence = prediksi_uang(image)
                     st.session_state.hasil_terakhir = {"nominal": nominal, "confidence": confidence, "hash": current_hash}
@@ -322,43 +264,70 @@ if gambar_input is not None:
                     else:
                         st.session_state.audio_hasil = buat_audio("Gambar tidak dikenali dengan jelas. Silakan coba foto kembali.")
 
+        # TAMPILAN HASIL DETEKSI
         hasil = st.session_state.hasil_terakhir
         if hasil is not None and hasil["hash"] == current_hash:
-            st.markdown("---")
+            
             if hasil["confidence"] >= 70:
                 nominal = hasil["nominal"]
+                # KARTU BESAR
                 st.markdown(f"""
                 <div class="result-card">
-                    <h3 style="color:#0f172a; margin-bottom:5px;">Hasil Deteksi</h3>
+                    <div class="icon-uang">💵</div>
+                    <h3 style="color:#475569; margin-bottom:0;">Nominal Terdeteksi</h3>
                     <p class="nominal-text">Rp {int(nominal):,}</p>
-                    <p style="color:#64748b;">Keyakinan Model: {hasil['confidence']:.2f}%</p>
-                    <p style="color:#334155; font-size:16px;">{deskripsi_nominal.get(nominal, 'Nominal terdeteksi.')}</p>
+                    <p style="color:#64748b; font-size: 18px;">Skor Keyakinan: {hasil['confidence']:.2f}%</p>
                 </div>
                 """.replace(",", "."), unsafe_allow_html=True)
+
+                # TOMBOL DENGARKAN
+                st.write("")
+                if st.button("🔊 DENGARKAN HASILNYA", use_container_width=True):
+                    if st.session_state.audio_hasil:
+                        st.audio(st.session_state.audio_hasil, format="audio/mp3", autoplay=True)
+                    else:
+                        st.warning("Audio tidak dapat diputar.")
+                
+                # Autoplay Audio (Di bawah tombol sebagai cadangan)
+                if st.session_state.audio_hasil:
+                    st.audio(st.session_state.audio_hasil, format="audio/mp3", autoplay=True)
+                else:
+                    st.warning("Audio tidak dapat dibuat. Periksa koneksi internet.")
+
             else:
                 st.error(f"Prediksi kurang meyakinkan ({hasil['confidence']:.2f}%). Silakan coba foto kembali.")
-
-            if st.session_state.audio_hasil:
-                st.audio(st.session_state.audio_hasil, format="audio/mp3", autoplay=True)
-            else:
-                st.warning("Audio tidak dapat dibuat. Periksa koneksi internet.")
 
     except Exception as e:
         st.error(f"Gambar gagal diproses: {e}")
 
 # ==========================================
-# 11. RIWAYAT & TOTAL
+# 11. RINGKASAN (2 KARTU TERPISAH)
 # ==========================================
 st.markdown("---")
-st.subheader("💰 Ringkasan Pemindaian")
+st.markdown("### 💰 Ringkasan Pemindaian")
 
-col_total, col_reset = st.columns([3, 1])
-with col_total:
-    st.metric(label="Total Nominal Dipindai", value=f"Rp {st.session_state.total_uang:,}".replace(",", "."))
+col_m1, col_m2, col_btn = st.columns([2, 2, 1])
 
-with col_reset:
+with col_m1:
+    st.markdown(f"""
+    <div class="metric-card">
+        <div class="metric-label">Total Nominal</div>
+        <div class="metric-value">Rp {st.session_state.total_uang:,}</div>
+    </div>
+    """.replace(",", "."), unsafe_allow_html=True)
+
+with col_m2:
+    st.markdown(f"""
+    <div class="metric-card">
+        <div class="metric-label">Jumlah Uang Dipindai</div>
+        <div class="metric-value">{len(st.session_state.riwayat)} Lembar</div>
+    </div>
+    """, unsafe_allow_html=True)
+
+with col_btn:
     st.write("")
-    if st.button("🗑️ Hapus Riwayat", use_container_width=True):
+    st.write("")
+    if st.button("🗑️ Hapus", use_container_width=True):
         st.session_state.riwayat = []
         st.session_state.total_uang = 0
         st.session_state.audio_hasil = None
@@ -367,6 +336,7 @@ with col_reset:
         st.session_state.hash_tercatat = []
         st.rerun()
 
+st.write("")
 if st.session_state.riwayat:
     cols = st.columns(4)
     for i, item in enumerate(st.session_state.riwayat):
@@ -381,6 +351,5 @@ else:
 st.markdown("""
 <div class="footer">
     <p>© 2026 SmartMoney. Dibuat oleh Saskia Sabila Khoirunnisa (Fisika A).</p>
-    <p>Tugas Akhir CNN & GUI</p>
 </div>
 """, unsafe_allow_html=True)
