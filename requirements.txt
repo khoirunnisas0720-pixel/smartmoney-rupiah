@@ -1,0 +1,6 @@
+streamlit
+tensorflow
+gtts
+Pillow
+numpy
+gdown
