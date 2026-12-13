@@ -17,26 +17,18 @@ st.set_page_config(
 )
 
 # ==========================================
-# 2. DESAIN TAMPILAN (AKSESIBILITAS & KONTRAS TINGGI)
+# 2. DESAIN TAMPILAN (LIGHT MODE + ANIMASI)
 # ==========================================
 st.markdown("""
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
 html, body, [class*="css"] { font-family: 'Poppins', sans-serif; }
-
-/* Background Putih Bersih */
 .stApp { background-color: #f8fafc; color: #0f172a; }
-
-/* Teks Judul Tebal dan Jelas */
 h1, h2, h3 { color: #0f172a !important; font-weight: 700; }
-
-/* Sidebar Terang */
 [data-testid="stSidebar"] { background-color: #ffffff !important; border-right: 1px solid #cbd5e1; }
-
-/* Kotak Notifikasi Kontras */
 .stAlert { border-radius: 12px; border-left: 5px solid #0ea5e9; background-color: #f0f9ff !important; color: #0369a1; }
 
-/* TOMBOL BESAR (RAMAH TUNANETRA) */
+/* TOMBOL BESAR */
 .stButton > button {
     background: linear-gradient(90deg, #0ea5e9 0%, #0284c7 100%); 
     color: white; border-radius: 50px; border: none;
@@ -45,11 +37,7 @@ h1, h2, h3 { color: #0f172a !important; font-weight: 700; }
     width: 100%;
 }
 .stButton > button:hover { transform: translateY(-3px); box-shadow: 0 8px 25px rgba(14, 165, 233, 0.6); color: white; }
-
-/* Tombol Khusus Audio (Lebih Kecil) */
 button[kind="secondary"] { min-height: 50px !important; font-size: 18px !important; }
-
-/* Kotak Upload */
 [data-testid="stFileUploader"] { border: 2px dashed #94a3b8; border-radius: 15px; background-color: #ffffff; padding: 10px; }
 
 /* HERO SECTION */
@@ -57,13 +45,50 @@ button[kind="secondary"] { min-height: 50px !important; font-size: 18px !importa
 .hero-title { font-size: 46px; font-weight: 700; color: #0f172a; margin-bottom: 10px; }
 .hero-subtitle { font-size: 20px; color: #475569; }
 
+/* DESAIN HALAMAN PEMBUKA (GERBANG AWAL) */
+.gateway-container {
+    background: #ffffff;
+    border-radius: 30px;
+    padding: 60px 40px;
+    text-align: center;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+    border: 1px solid #e2e8f0;
+    margin-top: 50px;
+    position: relative;
+    overflow: hidden;
+}
+/* Animasi Ikon Uang Melayang */
+.floating-icon {
+    font-size: 100px;
+    margin-bottom: 20px;
+    animation: float 3s ease-in-out infinite;
+}
+@keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-20px); }
+    100% { transform: translateY(0px); }
+}
+.gateway-title {
+    font-size: 56px;
+    font-weight: 800;
+    color: #0ea5e9;
+    margin-bottom: 10px;
+    letter-spacing: -1px;
+}
+.gateway-subtitle {
+    font-size: 22px;
+    color: #475569;
+    margin-bottom: 40px;
+    font-weight: 400;
+}
+
 /* KARTU FITUR */
 .feature-box { background: #ffffff; padding: 25px; border-radius: 15px; text-align: center; border: 1px solid #e2e8f0; height: 100%; }
 .feature-icon { font-size: 45px; margin-bottom: 15px; }
 .feature-title { font-size: 20px; font-weight: 700; color: #0f172a; margin-bottom: 10px; }
 .feature-desc { font-size: 16px; color: #475569; }
 
-/* KARTU HASIL DETEKSI (FOKUS UTAMA) */
+/* KARTU HASIL DETEKSI */
 .result-card { background: #ffffff; padding: 40px 20px; border-radius: 25px; border: 4px solid #0ea5e9; text-align: center; box-shadow: 0 15px 40px rgba(14, 165, 233, 0.2); margin-top: 30px; }
 .nominal-text { font-size: 72px; font-weight: 800; color: #0284c7; margin: 10px 0; line-height: 1.1; }
 .icon-uang { font-size: 60px; margin-bottom: 10px; }
@@ -159,17 +184,22 @@ def prediksi_uang(image):
     return nominal, confidence
 
 # ==========================================
-# 5. GERBANG AWAL (HALAMAN 1)
+# 5. HALAMAN PEMBUKA (SUDAH DI-MAKEOVER)
 # ==========================================
 if not st.session_state.mulai:
-    st.markdown("<div style='text-align:center; margin-top:100px;'>", unsafe_allow_html=True)
-    st.markdown("<h1 style='font-size:60px; color:#0ea5e9;'>♿ SmartMoney</h1>", unsafe_allow_html=True)
-    st.markdown("<p style='font-size:24px; color:#475569;'>Asisten Pintar Pengenal Nominal Uang Kertas</p>", unsafe_allow_html=True)
-    st.markdown("</div>", unsafe_allow_html=True)
+    # Bungkus dengan container khusus
+    st.markdown("""
+    <div class="gateway-container">
+        <div class="floating-icon">💵</div>
+        <div class="gateway-title">SmartMoney</div>
+        <div class="gateway-subtitle">Asisten pintar untuk mengenali nominal uang kertas dengan suara. Dirancang khusus untuk membantu teman tunanetra.</div>
+    </div>
+    """, unsafe_allow_html=True)
     
+    # Tombol ditaruh di tengah
     col1, col2, col3 = st.columns([1, 2, 1])
     with col2:
-        if st.button("🔊 MULAI & DENGARKAN INSTRUKSI", use_container_width=True):
+        if st.button("🔊 MULAI APLIKASI", use_container_width=True):
             teks = "Selamat datang di SmartMoney. Aplikasi ini akan membantu Anda mengenali nominal uang kertas. Silakan pilih metode foto atau unggah gambar. Tekan tombol proses deteksi, dan aplikasi akan membacakan hasilnya untuk Anda."
             st.session_state.audio_pembuka = buat_audio(teks)
             st.session_state.mulai = True
@@ -288,7 +318,7 @@ if gambar_input is not None:
                     else:
                         st.warning("Audio tidak dapat diputar.")
                 
-                # Autoplay Audio (Di bawah tombol sebagai cadangan)
+                # Autoplay Audio
                 if st.session_state.audio_hasil:
                     st.audio(st.session_state.audio_hasil, format="audio/mp3", autoplay=True)
                 else:
