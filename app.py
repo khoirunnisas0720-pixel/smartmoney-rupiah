@@ -13,28 +13,41 @@ import gdown
 st.set_page_config(
     page_title="SmartMoney - Deteksi Uang",
     page_icon="💵",
-    layout="wide"
+    layout="wide",
+    initial_sidebar_state="collapsed" # Sidebar otomatis tertutup
 )
 
 # ==========================================
-# 2. DESAIN CSS (ALa Website Startup)
+# 2. DESAIN CSS (MENGHILANGKAN ELEMEN STREAMLIT)
 # ==========================================
 st.markdown("""
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap');
 html, body, [class*="css"] { font-family: 'Poppins', sans-serif; }
-.stApp { background-color: #f8fafc; color: #1e293b; }
+.stApp { background-color: #ffffff; color: #1e293b; }
+
+/* --- MANTRA MENGHILANGKAN ELEMEN STREAMLIT --- */
+#MainMenu {visibility: hidden;} /* Hilangkan menu titik tiga */
+footer {visibility: hidden;} /* Hilangkan tulisan Made with Streamlit */
+header {visibility: hidden;} /* Hilangkan header bawaan */
+[data-testid="collapsedControl"] {display: none;} /* Hilangkan tombol panah sidebar */
+
+/* Padding layar */
+.block-container { padding-top: 2rem; padding-bottom: 2rem; max-width: 1200px; }
+
+/* Teks */
 h1, h2, h3 { color: #0f172a !important; font-weight: 700; }
 
-/* TOMBOL BESAR */
+/* TOMBOL UTAMA */
 .stButton > button {
     background: #0ea5e9; color: white; border-radius: 50px; border: none;
     min-height: 60px; font-size: 20px; font-weight: 700; 
     box-shadow: 0 10px 20px rgba(14, 165, 233, 0.3); transition: all 0.3s ease;
+    width: 100%;
 }
 .stButton > button:hover { background: #0284c7; transform: translateY(-3px); box-shadow: 0 15px 30px rgba(14, 165, 233, 0.5); color: white; }
 
-/* TOMBOL SEKUNDER */
+/* TOMBOL SEKUNDER (Putar Audio) */
 button[kind="secondary"] { 
     min-height: 50px !important; font-size: 16px !important; 
     background: #e0f2fe !important; color: #0284c7 !important; 
@@ -47,25 +60,32 @@ button[kind="secondary"] {
 .icon-uang { font-size: 60px; margin-bottom: 10px; text-align: center; }
 
 /* KARTU METRIK */
-.metric-card { background: #ffffff; padding: 25px; border-radius: 15px; border: 2px solid #e2e8f0; text-align: center; }
+.metric-card { background: #ffffff; padding: 25px; border-radius: 15px; border: 2px solid #e2e8f0; text-align: center; box-shadow: 0 4px 15px rgba(0,0,0,0.03); }
 .metric-label { font-size: 16px; color: #64748b; font-weight: 600; margin-bottom: 10px; text-align: center; }
 .metric-value { font-size: 32px; color: #0ea5e9; font-weight: 700; text-align: center; }
 
 /* DESAIN LANDING PAGE */
-.navbar { display: flex; justify-content: space-between; align-items: center; padding: 20px 50px; background: #ffffff; border-bottom: 1px solid #e2e8f0; }
-.nav-logo { font-size: 24px; font-weight: 800; color: #0ea5e9; }
-.hero-section { display: flex; align-items: center; padding: 60px 50px; background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%); border-radius: 0 0 50px 50px; }
+.navbar { display: flex; justify-content: space-between; align-items: center; padding: 20px 0; border-bottom: 1px solid #e2e8f0; margin-bottom: 30px; }
+.nav-logo { font-size: 26px; font-weight: 800; color: #0ea5e9; }
+.nav-links { display: flex; gap: 20px; font-weight: 600; color: #475569; }
+
+.hero-section { display: flex; align-items: center; padding: 60px 40px; background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%); border-radius: 30px; margin-bottom: 50px; }
 .hero-text { flex: 1; padding-right: 40px; }
 .hero-title { font-size: 56px; font-weight: 800; line-height: 1.1; margin-bottom: 20px; }
 .hero-title span { color: #0ea5e9; }
 .hero-subtitle { font-size: 20px; color: #475569; margin-bottom: 30px; line-height: 1.6; }
 .hero-image { flex: 1; text-align: center; }
-.hero-image img { width: 100%; max-width: 500px; border-radius: 20px; box-shadow: 0 20px 40px rgba(0,0,0,0.1); }
+.hero-image img { width: 100%; max-width: 450px; border-radius: 20px; box-shadow: 0 20px 40px rgba(0,0,0,0.1); }
 
-.feature-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; padding: 60px 50px; }
-.feature-card { background: #ffffff; padding: 40px 30px; border-radius: 20px; text-align: center; border: 1px solid #e2e8f0; box-shadow: 0 10px 30px rgba(0,0,0,0.03); }
+.section-title { text-align: center; font-size: 36px; font-weight: 700; margin: 60px 0 40px 0; color: #0f172a; }
+.feature-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; padding: 0 20px; margin-bottom: 60px; }
+.feature-card { background: #ffffff; padding: 40px 30px; border-radius: 20px; text-align: center; border: 1px solid #e2e8f0; box-shadow: 0 10px 30px rgba(0,0,0,0.03); transition: 0.3s; }
+.feature-card:hover { transform: translateY(-5px); box-shadow: 0 20px 40px rgba(0,0,0,0.08); }
 .feature-icon { font-size: 50px; margin-bottom: 20px; }
-.footer { text-align: center; padding: 40px; color: #94a3b8; border-top: 1px solid #e2e8f0; background: #ffffff; }
+.feature-title { font-size: 22px; font-weight: 700; color: #0f172a; margin-bottom: 15px; }
+.feature-desc { font-size: 16px; color: #64748b; line-height: 1.6; }
+
+.footer { text-align: center; padding: 40px; color: #94a3b8; border-top: 1px solid #e2e8f0; margin-top: 50px; }
 </style>
 """, unsafe_allow_html=True)
 
@@ -150,7 +170,7 @@ def prediksi_uang(image):
     return nominal, confidence
 
 # ==========================================
-# 5. LANDING PAGE (HALAMAN AWAL)
+# 5. LANDING PAGE (HALAMAN DEPAN)
 # ==========================================
 if not st.session_state.mulai:
     
@@ -158,7 +178,11 @@ if not st.session_state.mulai:
     st.markdown("""
     <div class="navbar">
         <div class="nav-logo">💵 SmartMoney</div>
-        <div style="font-weight: 600; color: #64748b;">Aksesibilitas Tunanetra</div>
+        <div class="nav-links">
+            <span>Beranda</span>
+            <span>Fitur</span>
+            <span>Tentang</span>
+        </div>
     </div>
     """, unsafe_allow_html=True)
     
@@ -176,7 +200,6 @@ if not st.session_state.mulai:
     """, unsafe_allow_html=True)
     
     # Tombol Mulai
-    st.write("")
     col1, col2, col3 = st.columns([1, 1.5, 1])
     with col2:
         if st.button("🚀 MULAI APLIKASI SEKARANG", use_container_width=True):
@@ -185,24 +208,22 @@ if not st.session_state.mulai:
             
     # Fitur Section
     st.markdown("""
-    <div style="text-align: center; margin-top: 50px;">
-        <h2>Mengapa SmartMoney?</h2>
-    </div>
+    <div class="section-title">Mengapa SmartMoney?</div>
     <div class="feature-grid">
         <div class="feature-card">
             <div class="feature-icon">⚡</div>
-            <h3>Deteksi Cepat</h3>
-            <p>Hanya butuh waktu sepersekian detik untuk mengenali nominal uang.</p>
+            <div class="feature-title">Deteksi Cepat</div>
+            <div class="feature-desc">Hanya butuh waktu sepersekian detik untuk mengenali nominal uang kertas Anda.</div>
         </div>
         <div class="feature-card">
             <div class="feature-icon">🔊</div>
-            <h3>Panduan Suara</h3>
-            <p>Hasil deteksi langsung dibacakan dengan suara yang jelas.</p>
+            <div class="feature-title">Panduan Suara</div>
+            <div class="feature-desc">Hasil deteksi akan langsung dibacakan melalui suara yang jelas dan ramah.</div>
         </div>
         <div class="feature-card">
             <div class="feature-icon">♿</div>
-            <h3>Desain Aksesibel</h3>
-            <p>Tampilan kontras tinggi dan tombol besar untuk tunanetra.</p>
+            <div class="feature-title">Desain Aksesibel</div>
+            <div class="feature-desc">Tampilan kontras tinggi dan tombol besar, dirancang khusus untuk tunanetra.</div>
         </div>
     </div>
     """, unsafe_allow_html=True)
@@ -214,13 +235,13 @@ if not st.session_state.mulai:
     </div>
     """, unsafe_allow_html=True)
     
-    st.stop() # Berhenti di sini kalau belum mulai
+    st.stop()
 
 # ==========================================
 # 6. APLIKASI UTAMA (SETELAH KLIK MULAI)
 # ==========================================
 
-# Navbar Aplikasi
+# Navbar Aplikasi (Ada tombol kembali)
 col_nav1, col_nav2 = st.columns([4, 1])
 with col_nav1:
     st.markdown("<h2 style='color: #0ea5e9; margin:0;'>💵 SmartMoney</h2>", unsafe_allow_html=True)
