@@ -25,10 +25,11 @@ defaults = {
     "riwayat": [],
     "total_uang": 0,
     "hasil": None,
+    "conf": 0,
     "audio_hasil": None,
     "hash_tercatat": [],
-    "teks_hasil": "",
-    "audio_instruksi": None
+    "audio_instruksi": None,
+    "cari_nominal": ""
 }
 
 for key, value in defaults.items():
@@ -83,16 +84,38 @@ p { color: #475569; line-height: 1.7; }
     margin-top: 20px;
 }
 .nominal-text { font-size: 72px; font-weight: 800; color: #0284c7; margin: 10px 0; line-height: 1.1; }
+
+/* Fakta Card */
+.fakta-card {
+    background: linear-gradient(135deg, #e0f2fe 0%, #bae6fd 100%);
+    padding: 30px;
+    border-radius: 20px;
+    border-left: 6px solid #0284c7;
+    margin-bottom: 20px;
+}
+
+/* Footer Style */
+.footer-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 30px;
+    padding: 40px 20px;
+    border-top: 2px solid #e2e8f0;
+    margin-top: 50px;
+    background: white;
+    border-radius: 20px;
+}
+.footer-col { flex: 1; min-width: 250px; }
 </style>
 """, unsafe_allow_html=True)
 
 # =====================================
-# 4. DATA NOMINAL
+# 4. DATA NOMINAL & INFO
 # =====================================
 class_names = [
-    '1000', '10000', '100000',
-    '2000', '20000', '5000', '50000',
-    'indonesian-rupiah-dataset-main'
+    '1000', '10000', '100000', '2000', '20000', '5000', '50000', 'indonesian-rupiah-dataset-main'
 ]
 
 suara_nominal = {
@@ -101,10 +124,22 @@ suara_nominal = {
     '50000': 'Lima puluh ribu rupiah', '100000': 'Seratus ribu rupiah'
 }
 deskripsi_nominal = {
-    '1000': 'Uang kertas berwarna kuning kehijauan.', '2000': 'Uang kertas berwarna abu-abu.',
-    '5000': 'Uang kertas berwarna cokelat muda.', '10000': 'Uang kertas berwarna ungu.',
-    '20000': 'Uang kertas berwarna hijau.', '50000': 'Uang kertas berwarna biru.',
-    '100000': 'Uang kertas berwarna merah.'
+    '1000': 'Uang kertas berwarna kuning kehijauan dengan gambar Tjut Meutia.',
+    '2000': 'Uang kertas berwarna abu-abu dengan gambar Mohammad Hoesni Thamrin.',
+    '5000': 'Uang kertas berwarna cokelat muda dengan gambar Dr. K.H. Idham Chalid.',
+    '10000': 'Uang kertas berwarna ungu dengan gambar Frans Kaisiepo.',
+    '20000': 'Uang kertas berwarna hijau dengan gambar Dr. G.S.S.J. Ratulangi.',
+    '50000': 'Uang kertas berwarna biru dengan gambar Ir. H. Djuanda Kartawidjaja.',
+    '100000': 'Uang kertas berwarna merah dengan gambar Soekarno dan Mohammad Hatta.'
+}
+fakta_uang = {
+    '1000': 'Uang Rp1.000 memiliki kode tunanetra berupa satu garis lurus di sisi kiri dan kanan.',
+    '2000': 'Uang Rp2.000 memiliki kode tunanetra berupa dua garis lurus di sisi kiri dan kanan.',
+    '5000': 'Uang Rp5.000 memiliki kode tunanetra berupa satu garis putus-putus.',
+    '10000': 'Uang Rp10.000 memiliki kode tunanetra berupa dua garis putus-putus.',
+    '20000': 'Uang Rp20.000 memiliki kode tunanetra berupa tiga garis putus-putus.',
+    '50000': 'Uang Rp50.000 memiliki kode tunanetra berupa garis miring sejajar.',
+    '100000': 'Uang Rp100.000 memiliki kode tunanetra berupa dua garis lurus yang berhimpit.'
 }
 
 # =====================================
@@ -120,19 +155,15 @@ def buat_audio(teks):
         return None
 
 # =====================================
-# 6. LOAD MODEL CNN
+# 6. LOAD MODEL
 # =====================================
 @st.cache_resource
 def load_model():
     file_id = "1Dk5ymbmG-oQSnpVkoBpziM0A0KR3ePWq"
     output = "model_uang.tflite"
-
     if not os.path.exists(output):
         url = f"https://drive.google.com/uc?id={file_id}"
-        hasil = gdown.download(url, output, quiet=False)
-        if not hasil:
-            raise RuntimeError("Model gagal diunduh.")
-
+        gdown.download(url, output, quiet=False)
     interpreter = tf.lite.Interpreter(model_path=output)
     interpreter.allocate_tensors()
     return interpreter
@@ -220,6 +251,30 @@ elif st.session_state.page == "Fitur":
     with col3:
         st.markdown('<div class="metric-card"><h2 style="font-size: 40px; margin:0;">♿</h2><h3 style="color: #0284c7;">Desain Aksesibel</h3><p>Tampilan kontras tinggi dan tombol besar untuk tunanetra.</p></div>', unsafe_allow_html=True)
 
+# --- HALAMAN EDUKASI & PENCARIAN (Fakta Uang) ---
+elif st.session_state.page == "Edukasi":
+    st.title("💡 Fakta & Edukasi Uang Rupiah")
+    st.write("Pelajari ciri-ciri dan kode tunanetra pada uang kertas.")
+    st.write("")
+    
+    pilihan = st.selectbox("Pilih Nominal untuk melihat info & suara:", list(suara_nominal.values()))
+    if st.button("🔊 Dengarkan Info Uang Ini"):
+        key_nominal = [k for k, v in suara_nominal.items() if v == pilihan][0]
+        teks = f"{pilihan}. {deskripsi_nominal[key_nominal]}. {fakta_uang[key_nominal]}"
+        audio = buat_audio(teks)
+        if audio: st.audio(audio, format="audio/mp3", autoplay=True)
+    
+    st.markdown("---")
+    
+    for k, v in suara_nominal.items():
+        st.markdown(f"""
+        <div class="fakta-card">
+            <h3 style="margin-top: 0; color: #0284c7;">{v}</h3>
+            <p><b>Deskripsi:</b> {deskripsi_nominal[k]}</p>
+            <p><b>Fakta Aksesibilitas:</b> {fakta_uang[k]}</p>
+        </div>
+        """, unsafe_allow_html=True)
+
 # --- HALAMAN TENTANG ---
 elif st.session_state.page == "Tentang":
     st.title("Tentang SmartMoney")
@@ -228,11 +283,10 @@ elif st.session_state.page == "Tentang":
     Aplikasi ini dikembangkan untuk membantu teman-teman tunanetra dalam mengenali nominal uang kertas menggunakan teknologi Computer Vision (CNN) dan Text-to-Speech.
     """)
 
-# --- HALAMAN APLIKASI PINDAI (PALING LENGKAP) ---
+# --- HALAMAN APLIKASI PINDAI ---
 elif st.session_state.page == "Pindai":
     st.title("🔍 Pindai Uang")
     
-    # 1. AUDIO INSTRUKSI LENGKAP
     if st.button("🔊 DENGARKAN INSTRUKSI LENGKAP", use_container_width=True):
         teks_instruksi = (
             "Selamat datang di halaman pemindaian. "
@@ -240,7 +294,6 @@ elif st.session_state.page == "Pindai":
             "Langkah kedua, arahkan kamera atau pilih foto uang kertas dengan pencahayaan yang cukup. "
             "Langkah ketiga, tekan tombol Proses Deteksi. "
             "Aplikasi akan menganalisis gambar dan membacakan nominal uang secara otomatis. "
-            "Hasil pemindaian juga akan dicatat di ringkasan total uang Anda."
         )
         st.session_state.audio_instruksi = buat_audio(teks_instruksi)
     
@@ -249,17 +302,11 @@ elif st.session_state.page == "Pindai":
 
     st.markdown("---")
     
-    # 2. AREA UPLOAD / KAMERA
     sumber = st.radio("Pilih sumber gambar:", ["📸 Kamera Langsung", "📁 Upload dari Galeri"], horizontal=True)
-    gambar_input = None
-    if sumber == "📸 Kamera Langsung":
-        gambar_input = st.camera_input("Arahkan kamera ke uang kertas")
-    else:
-        gambar_input = st.file_uploader("Pilih gambar uang...", type=["jpg", "jpeg", "png"])
+    gambar_input = st.camera_input("Arahkan kamera ke uang kertas") if sumber == "📸 Kamera Langsung" else st.file_uploader("Pilih gambar uang...", type=["jpg", "jpeg", "png"])
 
     if gambar_input is not None:
         image = Image.open(gambar_input).convert("RGB")
-        
         col_img, col_btn = st.columns([1, 1])
         with col_img:
             st.image(image, caption="Gambar yang dipindai", use_container_width=True)
@@ -268,28 +315,21 @@ elif st.session_state.page == "Pindai":
             if st.button("🚀 PROSES DETEKSI", use_container_width=True, type="primary"):
                 with st.spinner("Menganalisis gambar..."):
                     nominal, conf = prediksi_uang(image)
-                    
-                    # Simpan hasil ke session state
                     st.session_state.hasil = nominal
                     st.session_state.conf = conf
                     st.session_state.audio_hasil = None
                     
                     if conf >= 70:
-                        deskripsi = deskripsi_nominal.get(nominal, "Nominal terdeteksi.")
-                        teks_suara = f"Uang {suara_nominal.get(nominal, nominal)}. {deskripsi}"
-                        st.session_state.teks_hasil = teks_suara
+                        teks_suara = f"Uang {suara_nominal.get(nominal, nominal)}. {deskripsi_nominal.get(nominal, '')}"
                         st.session_state.audio_hasil = buat_audio(teks_suara)
                         
-                        # Cek agar tidak double input
                         if gambar_input.getvalue().hex() not in st.session_state.hash_tercatat:
                             st.session_state.riwayat.append(nominal)
                             st.session_state.total_uang += int(nominal)
                             st.session_state.hash_tercatat.append(gambar_input.getvalue().hex())
                     else:
-                        teks_gagal = "Gambar kurang jelas. Silakan coba foto ulang dengan pencahayaan yang lebih baik."
-                        st.session_state.audio_hasil = buat_audio(teks_gagal)
+                        st.session_state.audio_hasil = buat_audio("Gambar kurang jelas. Silakan coba foto ulang.")
 
-        # 3. TAMPILAN HASIL DETEKSI
         if st.session_state.hasil is not None:
             st.markdown("---")
             st.subheader("📊 Hasil Deteksi")
@@ -306,10 +346,10 @@ elif st.session_state.page == "Pindai":
                 </div>
                 """.replace(",", "."), unsafe_allow_html=True)
                 
-                # Putar audio otomatis
+                st.info(f"💡 **Tips Aksesibilitas:** {fakta_uang.get(nominal, '')}")
+
                 if st.session_state.audio_hasil:
                     st.audio(st.session_state.audio_hasil, format="audio/mp3", autoplay=True)
-                    
                     if st.button("🔊 PUTAR ULANG SUARA HASIL"):
                         st.audio(st.session_state.audio_hasil, format="audio/mp3", autoplay=True)
             else:
@@ -317,7 +357,6 @@ elif st.session_state.page == "Pindai":
                 if st.session_state.audio_hasil:
                     st.audio(st.session_state.audio_hasil, format="audio/mp3", autoplay=True)
 
-    # 4. RINGKASAN TOTAL UANG (Muncul di halaman pindai)
     st.markdown("---")
     st.subheader("💰 Ringkasan Pemindaian")
     col_metrik1, col_metrik2 = st.columns(2)
@@ -337,19 +376,31 @@ elif st.session_state.page == "Pindai":
             <div class="metric-value">{len(st.session_state.riwayat)} Lembar</div>
         </div>
         """, unsafe_allow_html=True)
-        
-    if st.button("🗑️ Hapus Semua Riwayat"):
-        st.session_state.riwayat = []
-        st.session_state.total_uang = 0
-        st.session_state.hash_tercatat = []
-        st.session_state.hasil = None
-        st.session_state.audio_hasil = None
-        st.rerun()
+    
+    col_btn1, col_btn2 = st.columns(2)
+    with col_btn1:
+        if st.button("🔊 BACAKAN TOTAL RIWAYAT", use_container_width=True):
+            if len(st.session_state.riwayat) > 0:
+                teks = f"Total uang yang berhasil Anda pindai adalah {len(st.session_state.riwayat)} lembar. Dengan total nominal Rp {st.session_state.total_uang:,}."
+                audio = buat_audio(teks.replace(",", "."))
+                if audio: st.audio(audio, format="audio/mp3", autoplay=True)
+            else:
+                audio = buat_audio("Belum ada uang yang dipindai.")
+                if audio: st.audio(audio, format="audio/mp3", autoplay=True)
+                
+    with col_btn2:
+        if st.button("🗑️ Hapus Semua Riwayat", use_container_width=True):
+            st.session_state.riwayat = []
+            st.session_state.total_uang = 0
+            st.session_state.hash_tercatat = []
+            st.session_state.hasil = None
+            st.session_state.audio_hasil = None
+            st.rerun()
 
 # --- NAVIGASI BAWAH ---
 if st.session_state.page != "Pindai":
     st.markdown("---")
-    col1, col2, col3 = st.columns(3)
+    col1, col2, col3, col4 = st.columns(4)
     with col1:
         if st.button("🏠 Beranda", use_container_width=True):
             st.session_state.page = "Beranda"
@@ -359,20 +410,33 @@ if st.session_state.page != "Pindai":
             st.session_state.page = "Fitur"
             st.rerun()
     with col3:
+        if st.button("💡 Edukasi", use_container_width=True):
+            st.session_state.page = "Edukasi"
+            st.rerun()
+    with col4:
         if st.button("ℹ️ Tentang", use_container_width=True):
             st.session_state.page = "Tentang"
             st.rerun()
 
 # =====================================
-# 9. FOOTER (SIMPEL & ANTI ERROR)
+# 9. FOOTER LENGKAP (Nama Dosen & Logo UPI)
 # =====================================
-st.markdown("---")
-st.markdown(
-    "<div style='text-align: center; color: #64748b; padding: 20px;'>"
-    "<h4 style='color: #0284c7;'>💵 SmartMoney</h4>"
-    "<p style='font-size: 14px;'>Asisten digital berbasis CNN yang membantu penyandang tunanetra mengenali nominal uang kertas.</p>"
-    "<p style='font-size: 14px;'>Tugas Akhir Fisika A - Dibuat oleh Saskia Sabila K.</p>"
-    "<p style='font-size: 12px;'>© 2026 SmartMoney</p>"
-    "</div>", 
-    unsafe_allow_html=True
-)
+st.markdown("""
+<div class="footer-container">
+    <div class="footer-col">
+        <h2 style="color: #0284c7; margin-bottom: 10px;">💵 SmartMoney</h2>
+        <p style="font-size: 14px;">Asisten digital berbasis CNN yang membantu penyandang tunanetra mengenali nominal uang kertas.</p>
+        <p style="font-size: 12px; color: #94a3b8; margin-top: 20px;">© 2026 SmartMoney. Hak Cipta Dilindungi.</p>
+    </div>
+    
+    <div class="footer-col" style="text-align: right;">
+        <h4 style="color: #0f172a; margin-bottom: 10px;">Tugas Akhir Fisika A</h4>
+        <p style="font-size: 14px; margin-bottom: 5px;"><b>Dibuat oleh:</b><br>Saskia Sabila Khoirunnisa</p>
+        <p style="font-size: 14px; margin-bottom: 5px;"><b>Dosen Pengampu:</b><br>Dr. Selly Feranie, M.Si<br>Lathifa Nur Ramdhania, M.Sc</p>
+        <div style="margin-top: 15px; display: flex; justify-content: flex-end; align-items: center; gap: 10px;">
+            <span style="font-size: 14px; font-weight: 600; color: #64748b;">Universitas Pendidikan Indonesia</span>
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3b/Logo_Universitas_Pendidikan_Indonesia.png/240px-Logo_Universitas_Pendidikan_Indonesia.png" width="45" alt="Logo UPI">
+        </div>
+    </div>
+</div>
+""", unsafe_allow_html=True)
