@@ -13,53 +13,59 @@ import gdown
 st.set_page_config(
     page_title="SmartMoney - Deteksi Uang",
     page_icon="💵",
-    layout="centered" # Pakai centered agar fokus ke tengah
+    layout="wide"
 )
 
 # ==========================================
-# 2. DESAIN CSS (FOKUS KE AKSESIBILITAS)
+# 2. DESAIN CSS (ALa Website Startup)
 # ==========================================
 st.markdown("""
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap');
 html, body, [class*="css"] { font-family: 'Poppins', sans-serif; }
 .stApp { background-color: #f8fafc; color: #1e293b; }
+h1, h2, h3 { color: #0f172a !important; font-weight: 700; }
 
-h1, h2, h3 { color: #0f172a !important; font-weight: 700; text-align: center; }
-p { text-align: center; }
-
-/* Tombol Besar Ramah Tunanetra */
+/* TOMBOL BESAR */
 .stButton > button {
-    background: linear-gradient(90deg, #0ea5e9 0%, #0284c7 100%); 
-    color: white; border-radius: 50px; border: none;
-    min-height: 70px; font-size: 22px; font-weight: 700; 
+    background: #0ea5e9; color: white; border-radius: 50px; border: none;
+    min-height: 60px; font-size: 20px; font-weight: 700; 
     box-shadow: 0 10px 20px rgba(14, 165, 233, 0.3); transition: all 0.3s ease;
-    width: 100%;
 }
-.stButton > button:hover { transform: translateY(-3px); box-shadow: 0 15px 30px rgba(14, 165, 233, 0.5); color: white; }
+.stButton > button:hover { background: #0284c7; transform: translateY(-3px); box-shadow: 0 15px 30px rgba(14, 165, 233, 0.5); color: white; }
 
-/* Tombol Putar Audio */
+/* TOMBOL SEKUNDER */
 button[kind="secondary"] { 
-    min-height: 60px !important; font-size: 18px !important; 
+    min-height: 50px !important; font-size: 16px !important; 
     background: #e0f2fe !important; color: #0284c7 !important; 
-    border: 2px solid #0ea5e9 !important;
+    border: 2px solid #0ea5e9 !important; box-shadow: none !important; 
 }
 
-/* Kartu Hasil Deteksi */
-.result-card { 
-    background: #ffffff; padding: 40px 20px; border-radius: 25px; 
-    border: 4px solid #0ea5e9; text-align: center; 
-    box-shadow: 0 15px 40px rgba(14, 165, 233, 0.2); margin-top: 30px; 
-}
+/* KARTU HASIL DETEKSI */
+.result-card { background: #ffffff; padding: 40px 20px; border-radius: 25px; border: 4px solid #0ea5e9; text-align: center; box-shadow: 0 15px 40px rgba(14, 165, 233, 0.2); margin-top: 30px; }
 .nominal-text { font-size: 72px; font-weight: 800; color: #0284c7; margin: 10px 0; line-height: 1.1; text-align: center; }
 .icon-uang { font-size: 60px; margin-bottom: 10px; text-align: center; }
 
-/* Kartu Ringkasan */
+/* KARTU METRIK */
 .metric-card { background: #ffffff; padding: 25px; border-radius: 15px; border: 2px solid #e2e8f0; text-align: center; }
-.metric-label { font-size: 18px; color: #64748b; font-weight: 600; margin-bottom: 10px; text-align: center; }
-.metric-value { font-size: 36px; color: #0ea5e9; font-weight: 700; text-align: center; }
+.metric-label { font-size: 16px; color: #64748b; font-weight: 600; margin-bottom: 10px; text-align: center; }
+.metric-value { font-size: 32px; color: #0ea5e9; font-weight: 700; text-align: center; }
 
-.footer { text-align: center; padding: 40px; color: #94a3b8; border-top: 1px solid #e2e8f0; margin-top: 50px; }
+/* DESAIN LANDING PAGE */
+.navbar { display: flex; justify-content: space-between; align-items: center; padding: 20px 50px; background: #ffffff; border-bottom: 1px solid #e2e8f0; }
+.nav-logo { font-size: 24px; font-weight: 800; color: #0ea5e9; }
+.hero-section { display: flex; align-items: center; padding: 60px 50px; background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%); border-radius: 0 0 50px 50px; }
+.hero-text { flex: 1; padding-right: 40px; }
+.hero-title { font-size: 56px; font-weight: 800; line-height: 1.1; margin-bottom: 20px; }
+.hero-title span { color: #0ea5e9; }
+.hero-subtitle { font-size: 20px; color: #475569; margin-bottom: 30px; line-height: 1.6; }
+.hero-image { flex: 1; text-align: center; }
+.hero-image img { width: 100%; max-width: 500px; border-radius: 20px; box-shadow: 0 20px 40px rgba(0,0,0,0.1); }
+
+.feature-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; padding: 60px 50px; }
+.feature-card { background: #ffffff; padding: 40px 30px; border-radius: 20px; text-align: center; border: 1px solid #e2e8f0; box-shadow: 0 10px 30px rgba(0,0,0,0.03); }
+.feature-icon { font-size: 50px; margin-bottom: 20px; }
+.footer { text-align: center; padding: 40px; color: #94a3b8; border-top: 1px solid #e2e8f0; background: #ffffff; }
 </style>
 """, unsafe_allow_html=True)
 
@@ -67,9 +73,8 @@ button[kind="secondary"] {
 # 3. SESSION STATE & DATA
 # ==========================================
 defaults = {
-    "riwayat": [], "total_uang": 0, "audio_hasil": None,
-    "hasil_terakhir": None, "hash_gambar_aktif": None, "hash_tercatat": [],
-    "audio_pembuka": None
+    "mulai": False, "riwayat": [], "total_uang": 0, "audio_hasil": None,
+    "hasil_terakhir": None, "audio_pembuka": None, "hash_gambar_aktif": None, "hash_tercatat": []
 }
 for key, value in defaults.items():
     if key not in st.session_state: st.session_state[key] = value
@@ -145,16 +150,87 @@ def prediksi_uang(image):
     return nominal, confidence
 
 # ==========================================
-# 5. HEADER APLIKASI
+# 5. LANDING PAGE (HALAMAN AWAL)
 # ==========================================
-st.markdown("""
-<div style="text-align: center; margin-bottom: 30px;">
-    <h1 style="color: #0ea5e9; font-size: 48px;">💵 SmartMoney</h1>
-    <p style="font-size: 20px; color: #475569;">Asisten Pintar Pengenal Nominal Uang Kertas</p>
-</div>
-""", unsafe_allow_html=True)
+if not st.session_state.mulai:
+    
+    # Navbar
+    st.markdown("""
+    <div class="navbar">
+        <div class="nav-logo">💵 SmartMoney</div>
+        <div style="font-weight: 600; color: #64748b;">Aksesibilitas Tunanetra</div>
+    </div>
+    """, unsafe_allow_html=True)
+    
+    # Hero Section
+    st.markdown("""
+    <div class="hero-section">
+        <div class="hero-text">
+            <div class="hero-title">Kenali Nominal Uang<br><span>Tanpa Harus Melihat.</span></div>
+            <div class="hero-subtitle">SmartMoney adalah asisten digital cerdas yang membantu teman tunanetra mengenali nominal uang kertas hanya dengan suara.</div>
+        </div>
+        <div class="hero-image">
+            <img src="https://cdn-icons-png.flaticon.com/512/2489/2489756.png" alt="Ilustrasi Uang">
+        </div>
+    </div>
+    """, unsafe_allow_html=True)
+    
+    # Tombol Mulai
+    st.write("")
+    col1, col2, col3 = st.columns([1, 1.5, 1])
+    with col2:
+        if st.button("🚀 MULAI APLIKASI SEKARANG", use_container_width=True):
+            st.session_state.mulai = True
+            st.rerun()
+            
+    # Fitur Section
+    st.markdown("""
+    <div style="text-align: center; margin-top: 50px;">
+        <h2>Mengapa SmartMoney?</h2>
+    </div>
+    <div class="feature-grid">
+        <div class="feature-card">
+            <div class="feature-icon">⚡</div>
+            <h3>Deteksi Cepat</h3>
+            <p>Hanya butuh waktu sepersekian detik untuk mengenali nominal uang.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">🔊</div>
+            <h3>Panduan Suara</h3>
+            <p>Hasil deteksi langsung dibacakan dengan suara yang jelas.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">♿</div>
+            <h3>Desain Aksesibel</h3>
+            <p>Tampilan kontras tinggi dan tombol besar untuk tunanetra.</p>
+        </div>
+    </div>
+    """, unsafe_allow_html=True)
+    
+    # Footer Landing Page
+    st.markdown("""
+    <div class="footer">
+        <p>© 2026 SmartMoney. Dibuat oleh Saskia Sabila Khoirunnisa.</p>
+    </div>
+    """, unsafe_allow_html=True)
+    
+    st.stop() # Berhenti di sini kalau belum mulai
 
-# Tombol Instruksi di Paling Atas
+# ==========================================
+# 6. APLIKASI UTAMA (SETELAH KLIK MULAI)
+# ==========================================
+
+# Navbar Aplikasi
+col_nav1, col_nav2 = st.columns([4, 1])
+with col_nav1:
+    st.markdown("<h2 style='color: #0ea5e9; margin:0;'>💵 SmartMoney</h2>", unsafe_allow_html=True)
+with col_nav2:
+    if st.button("⬅️ Kembali"):
+        st.session_state.mulai = False
+        st.rerun()
+st.markdown("---")
+
+# Tombol Instruksi
 if st.button("🔊 DENGARKAN INSTRUKSI PENGGUNAAN", use_container_width=True, type="secondary"):
     st.session_state.audio_pembuka = buat_audio("Selamat datang di SmartMoney. Silakan pilih metode foto atau unggah gambar uang. Tekan tombol proses deteksi, dan aplikasi akan membacakan hasilnya untuk Anda.")
     st.rerun()
@@ -164,16 +240,14 @@ if st.session_state.audio_pembuka:
 
 st.markdown("---")
 
-# ==========================================
-# 6. AREA UTAMA: PROSES DETEKSI
-# ==========================================
+# Area Kamera / Upload
 sumber = st.radio("Pilih sumber gambar:", ["📸 Kamera Langsung", "📁 Upload dari Galeri"], horizontal=True)
 
 gambar_input = None
 if sumber == "📸 Kamera Langsung":
     gambar_input = st.camera_input("Arahkan kamera tepat ke uang kertas")
 else:
-    gambar_input = st.file_uploader("Seret & letakkan gambar uang di sini, atau klik untuk memilih", type=["jpg", "jpeg", "png"])
+    gambar_input = st.file_uploader("Seret & letakkan gambar uang di sini", type=["jpg", "jpeg", "png"])
 
 if gambar_input is not None:
     try:
@@ -186,30 +260,30 @@ if gambar_input is not None:
             st.session_state.audio_hasil = None
             st.session_state.hash_gambar_aktif = current_hash
 
-        # Tampilkan Gambar
-        st.image(image, caption="Gambar yang dipindai", use_container_width=True)
+        col1, col2 = st.columns([1, 1])
+        with col1:
+            st.image(image, caption="Gambar yang dipindai", use_container_width=True)
 
-        # Tombol Deteksi
-        if st.button("🚀 PROSES DETEKSI SEKARANG", use_container_width=True, type="primary"):
-            with st.spinner("Sedang menganalisis..."):
-                nominal, confidence = prediksi_uang(image)
-                st.session_state.hasil_terakhir = {"nominal": nominal, "confidence": confidence, "hash": current_hash}
-                st.session_state.audio_hasil = None
+        with col2:
+            if st.button("🚀 PROSES DETEKSI", use_container_width=True, type="primary"):
+                with st.spinner("Sedang menganalisis..."):
+                    nominal, confidence = prediksi_uang(image)
+                    st.session_state.hasil_terakhir = {"nominal": nominal, "confidence": confidence, "hash": current_hash}
+                    st.session_state.audio_hasil = None
 
-                if confidence >= 70:
-                    if current_hash not in st.session_state.hash_tercatat:
-                        st.session_state.riwayat.append(nominal)
-                        st.session_state.total_uang += int(nominal)
-                        st.session_state.hash_tercatat.append(current_hash)
-                    teks = f"Perkiraan nominal uang adalah {suara_nominal[nominal]}."
-                    st.session_state.audio_hasil = buat_audio(teks)
-                else:
-                    st.session_state.audio_hasil = buat_audio("Gambar tidak dikenali dengan jelas. Silakan coba foto kembali.")
+                    if confidence >= 70:
+                        if current_hash not in st.session_state.hash_tercatat:
+                            st.session_state.riwayat.append(nominal)
+                            st.session_state.total_uang += int(nominal)
+                            st.session_state.hash_tercatat.append(current_hash)
+                        teks = f"Perkiraan nominal uang adalah {suara_nominal[nominal]}."
+                        st.session_state.audio_hasil = buat_audio(teks)
+                    else:
+                        st.session_state.audio_hasil = buat_audio("Gambar tidak dikenali dengan jelas. Silakan coba foto kembali.")
 
         # TAMPILAN HASIL
         hasil = st.session_state.hasil_terakhir
         if hasil is not None and hasil["hash"] == current_hash:
-            st.markdown("---")
             if hasil["confidence"] >= 70:
                 nominal = hasil["nominal"]
                 st.markdown(f"""
@@ -226,51 +300,42 @@ if gambar_input is not None:
                     if st.button("🔊 PUTAR ULANG SUARA", use_container_width=True):
                         st.audio(st.session_state.audio_hasil, format="audio/mp3", autoplay=True)
                 else:
-                    st.warning("Audio tidak dapat diputar, tetapi teks nominal muncul.")
+                    st.warning("Audio tidak dapat dibuat. Periksa koneksi internet.")
             else:
                 st.error(f"Prediksi kurang meyakinkan ({hasil['confidence']:.2f}%). Silakan coba foto kembali.")
-                if st.session_state.audio_hasil:
-                     st.audio(st.session_state.audio_hasil, format="audio/mp3", autoplay=True)
 
     except Exception as e:
         st.error(f"Gambar gagal diproses: {e}")
 
-# ==========================================
-# 7. RINGKASAN & TOTAL
-# ==========================================
+# RINGKASAN
 st.markdown("---")
-st.subheader("💰 Ringkasan Pemindaian")
-
-col_m1, col_m2 = st.columns(2)
+st.subheader("💰 Ringkasan")
+col_m1, col_m2, col_btn = st.columns([2, 2, 1])
 with col_m1:
     st.markdown(f"<div class='metric-card'><div class='metric-label'>Total Nominal</div><div class='metric-value'>Rp {st.session_state.total_uang:,}</div></div>".replace(",", "."), unsafe_allow_html=True)
 with col_m2:
     st.markdown(f"<div class='metric-card'><div class='metric-label'>Jumlah Uang</div><div class='metric-value'>{len(st.session_state.riwayat)} Lembar</div></div>", unsafe_allow_html=True)
+with col_btn:
+    st.write("")
+    st.write("")
+    if st.button("🗑️ Hapus"):
+        st.session_state.riwayat = []
+        st.session_state.total_uang = 0
+        st.session_state.audio_hasil = None
+        st.session_state.hasil_terakhir = None
+        st.session_state.hash_gambar_aktif = None
+        st.session_state.hash_tercatat = []
+        st.rerun()
 
 if st.session_state.riwayat:
-    st.write("")
-    st.write("**Riwayat Pemindaian:**")
     cols = st.columns(4)
     for i, item in enumerate(st.session_state.riwayat):
         with cols[i % 4]:
             st.info(f"Scan ke-{i+1}: Rp {int(item):,}".replace(",", "."))
 
-# Tombol Hapus Riwayat (Di paling bawah, warna netral)
-if st.button("🗑️ Hapus Semua Riwayat", use_container_width=True):
-    st.session_state.riwayat = []
-    st.session_state.total_uang = 0
-    st.session_state.audio_hasil = None
-    st.session_state.hasil_terakhir = None
-    st.session_state.hash_gambar_aktif = None
-    st.session_state.hash_tercatat = []
-    st.rerun()
-
-# ==========================================
-# 8. FOOTER & INFO TAMBAHAN
-# ==========================================
+# Footer Aplikasi
 st.markdown("""
 <div class="footer">
-    <p><b>Tentang Aplikasi:</b> SmartMoney adalah asisten pengenal nominal uang kertas untuk tunanetra. Aplikasi ini hanya mendeteksi nominal, bukan keaslian uang.</p>
-    <p>© 2026 SmartMoney. Dibuat oleh Saskia Sabila Khoirunnisa (Fisika A).</p>
+    <p>© 2026 SmartMoney. Dibuat oleh Saskia Sabila Khoirunnisa.</p>
 </div>
 """, unsafe_allow_html=True)
