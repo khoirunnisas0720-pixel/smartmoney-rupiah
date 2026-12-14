@@ -211,7 +211,7 @@ def prediksi_uang(image):
 # 6. SIDEBAR (INFO AKADEMIK & NAVIGASI)
 # =====================================
 with st.sidebar:
-    st.image("logo-upi.png", width=80)
+    st.markdown("### 🎓 Universitas Pendidikan Indonesia")
     st.title("SmartMoney")
     st.write("Asisten digital berbasis CNN untuk tunanetra.")
     st.markdown("---")
