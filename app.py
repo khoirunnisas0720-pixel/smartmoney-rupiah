@@ -419,24 +419,24 @@ if st.session_state.page != "Pindai":
             st.rerun()
 
 # =====================================
-# 9. FOOTER LENGKAP (Nama Dosen & Logo UPI)
+# 9. FOOTER SIMPLE 
 # =====================================
-st.markdown("""
-<div class="footer-container">
-    <div class="footer-col">
-        <h2 style="color: #0284c7; margin-bottom: 10px;">💵 SmartMoney</h2>
-        <p style="font-size: 14px;">Asisten digital berbasis CNN yang membantu penyandang tunanetra mengenali nominal uang kertas.</p>
-        <p style="font-size: 12px; color: #94a3b8; margin-top: 20px;">© 2026 SmartMoney. Hak Cipta Dilindungi.</p>
-    </div>
+st.markdown("---")
+
+col_foot1, col_foot2 = st.columns(2)
+
+with col_foot1:
+    st.markdown("### 💵 SmartMoney")
+    st.write("Asisten digital berbasis CNN yang membantu penyandang tunanetra mengenali nominal uang kertas.")
+    st.caption("© 2026 SmartMoney. Hak Cipta Dilindungi.")
+
+with col_foot2:
+    st.markdown("#### Tugas Akhir Fisika A")
+    st.write("**Dibuat oleh:** Saskia Sabila Khoirunnisa")
+    st.write("**Dosen Pengampu:**")
+    st.write("- Dr. Selly Feranie, M.Si")
+    st.write("- Lathifa Nur Ramdhania, M.Sc")
     
-    <div class="footer-col" style="text-align: right;">
-        <h4 style="color: #0f172a; margin-bottom: 10px;">Tugas Akhir Fisika A</h4>
-        <p style="font-size: 14px; margin-bottom: 5px;"><b>Dibuat oleh:</b><br>Saskia Sabila Khoirunnisa</p>
-        <p style="font-size: 14px; margin-bottom: 5px;"><b>Dosen Pengampu:</b><br>Dr. Selly Feranie, M.Si<br>Lathifa Nur Ramdhania, M.Sc</p>
-        <div style="margin-top: 15px; display: flex; justify-content: flex-end; align-items: center; gap: 10px;">
-            <span style="font-size: 14px; font-weight: 600; color: #64748b;">Universitas Pendidikan Indonesia</span>
-            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3b/Logo_Universitas_Pendidikan_Indonesia.png/240px-Logo_Universitas_Pendidikan_Indonesia.png" width="45" alt="Logo UPI">
-        </div>
-    </div>
-</div>
-""", unsafe_allow_html=True)
+    # Pakai st.image biar gambarnya dijamin muncul
+    st.write("**Universitas Pendidikan Indonesia**")
+    st.image("https://upload.wikimedia.org/wikipedia/commons/thumb/3/3b/Logo_Universitas_Pendidikan_Indonesia.png/240px-Logo_Universitas_Pendidikan_Indonesia.png", width=100)
