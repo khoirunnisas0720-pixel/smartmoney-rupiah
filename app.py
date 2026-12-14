@@ -8,23 +8,21 @@ import hashlib
 import gdown
 
 # ==========================================
-# 1. KONFIGURASI HALAMAN
+# 1. KONFIGURASI HALAMAN (Buka Sidebar)
 # ==========================================
 st.set_page_config(
     page_title="SmartMoney - Deteksi Uang",
     page_icon="💵",
-    layout="wide"
+    layout="wide",
+    initial_sidebar_state="expanded" # BUKA SIDEBAR OTOMATIS
 )
 
 # ==========================================
 # 2. STATE UNTUK TEMA & HALAMAN
 # ==========================================
-if "tema_gelap" not in st.session_state:
-    st.session_state.tema_gelap = False
-if "halaman_aktif" not in st.session_state:
-    st.session_state.halaman_aktif = "Beranda"
-if "mulai" not in st.session_state:
-    st.session_state.mulai = False
+if "tema_gelap" not in st.session_state: st.session_state.tema_gelap = False
+if "halaman_aktif" not in st.session_state: st.session_state.halaman_aktif = "Beranda"
+if "mulai" not in st.session_state: st.session_state.mulai = False
 
 # Warna Tema Dinamis
 if st.session_state.tema_gelap:
@@ -41,7 +39,7 @@ else:
     nav_bg = "#f8fafc"
 
 # ==========================================
-# 3. DESAIN CSS DINAMIS
+# 3. DESAIN CSS (RESPONSIF UNTUK HP)
 # ==========================================
 st.markdown(f"""
 <style>
@@ -49,11 +47,11 @@ st.markdown(f"""
 html, body, [class*="css"] {{ font-family: 'Poppins', sans-serif; }}
 .stApp {{ background-color: {bg_color}; color: {text_color}; }}
 
-/* Hilangkan elemen bawaan Streamlit */
+/* Hilangkan elemen Streamlit */
 #MainMenu {{visibility: hidden;}}
 footer {{visibility: hidden;}}
 header {{visibility: hidden;}}
-.block-container {{ padding-top: 2rem; padding-bottom: 2rem; max-width: 1200px; }}
+.block-container {{ padding-top: 2rem; padding-bottom: 2rem; max-width: 1100px; }}
 
 /* Warna Teks */
 h1, h2, h3, p, span {{ color: {text_color} !important; }}
@@ -64,18 +62,18 @@ h1, h2, h3, p, span {{ color: {text_color} !important; }}
     border-right: 1px solid {border_color};
 }}
 
-/* TOMBOL UTAMA BESAR */
+/* TOMBOL UTAMA (Mulai, Deteksi) */
 .stButton > button {{
     background: #0ea5e9 !important; color: white !important; border-radius: 50px !important; border: none !important;
-    min-height: 60px !important; font-size: 20px !important; font-weight: 700 !important; 
-    box-shadow: 0 10px 20px rgba(14, 165, 233, 0.3) !important; transition: all 0.3s ease !important;
+    min-height: 55px !important; font-size: 18px !important; font-weight: 700 !important; 
+    box-shadow: 0 8px 15px rgba(14, 165, 233, 0.3) !important; transition: all 0.3s ease !important;
     width: 100% !important;
 }}
 .stButton > button:hover {{ background: #0284c7 !important; transform: translateY(-3px); }}
 
 /* TOMBOL SEKUNDER (Menu Sidebar) */
 button[kind="secondary"] {{
-    background: transparent !important; color: {text_color} !important;
+    background: {card_bg} !important; color: {text_color} !important;
     border: 1px solid {border_color} !important; border-radius: 10px !important;
     min-height: 45px !important; font-size: 16px !important; text-align: left !important;
     width: 100% !important; margin-bottom: 5px !important;
@@ -84,7 +82,7 @@ button[kind="secondary"]:hover {{ border-color: #0ea5e9 !important; color: #0ea5
 
 /* KARTU FITUR */
 .feature-card {{
-    background: {card_bg}; padding: 40px 30px; border-radius: 20px; text-align: center;
+    background: {card_bg}; padding: 30px 20px; border-radius: 20px; text-align: center;
     border: 1px solid {border_color}; box-shadow: 0 10px 30px rgba(0,0,0,0.05); height: 100%;
 }}
 .feature-icon {{ font-size: 50px; margin-bottom: 20px; }}
@@ -92,17 +90,29 @@ button[kind="secondary"]:hover {{ border-color: #0ea5e9 !important; color: #0ea5
 
 /* KARTU HASIL DETEKSI */
 .result-card {{ background: {card_bg}; padding: 40px 20px; border-radius: 25px; border: 4px solid #0ea5e9; text-align: center; box-shadow: 0 15px 40px rgba(14, 165, 233, 0.2); margin-top: 30px; }}
-.nominal-text {{ font-size: 72px; font-weight: 800; color: #0ea5e9 !important; margin: 10px 0; line-height: 1.1; }}
+.nominal-text {{ font-size: 64px; font-weight: 800; color: #0ea5e9 !important; margin: 10px 0; line-height: 1.1; }}
 
 /* KARTU METRIK */
 .metric-card {{ background: {card_bg}; padding: 25px; border-radius: 15px; border: 2px solid {border_color}; text-align: center; }}
 .metric-label {{ font-size: 16px; color: {text_color} !important; font-weight: 600; margin-bottom: 10px; }}
 .metric-value {{ font-size: 32px; color: #0ea5e9 !important; font-weight: 700; }}
 
-/* HERO SECTION */
-.hero-section {{ display: flex; align-items: center; padding: 60px 40px; background: linear-gradient(135deg, {nav_bg} 0%, {card_bg} 100%); border-radius: 30px; margin-bottom: 50px; border: 1px solid {border_color}; }}
-.hero-title {{ font-size: 56px; font-weight: 800; line-height: 1.1; margin-bottom: 20px; }}
+/* HERO SECTION (RESPONSIF) */
+.hero-container {{
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 40px; background: linear-gradient(135deg, {nav_bg} 0%, {card_bg} 100%);
+    border-radius: 30px; margin-bottom: 40px; border: 1px solid {border_color};
+}}
+.hero-text {{ flex: 1; padding-right: 20px; }}
+.hero-title {{ font-size: 48px; font-weight: 800; line-height: 1.1; margin-bottom: 20px; }}
 .hero-title span {{ color: #0ea5e9 !important; }}
+.hero-image {{ flex: 1; text-align: center; display: none; }} /* Default sembunyikan di HP */
+
+/* Media Query: Tampilkan gambar kalau layarnya lebar (laptop/tablet) */
+@media (min-width: 768px) {{
+    .hero-image {{ display: block; }}
+    .hero-image img {{ width: 100%; max-width: 350px; border-radius: 20px; }}
+}}
 
 .footer {{ text-align: center; padding: 40px; color: {text_color} !important; border-top: 1px solid {border_color}; margin-top: 50px; }}
 </style>
@@ -183,21 +193,25 @@ def prediksi_uang(image):
     return nominal, confidence
 
 # ==========================================
-# 5. SIDEBAR NAVIGASI (HANYA MUNCUL DI HALAMAN DEPAN)
+# 5. SIDEBAR (HANYA MUNCUL DI HALAMAN AWAL)
 # ==========================================
 if not st.session_state.mulai:
     with st.sidebar:
-        st.markdown("<h2 style='color: #0ea5e9;'>💵 SmartMoney</h2>", unsafe_allow_html=True)
+        st.markdown("<h2 style='color: #0ea5e9; text-align: center;'>💵 SmartMoney</h2>", unsafe_allow_html=True)
         st.markdown("---")
         
-        # Menu Navigasi
-        if st.button("🏠 Beranda", use_container_width=True, type="secondary" if st.session_state.halaman_aktif != "Beranda" else "primary"):
+        # Tombol Menu Navigasi
+        btn_type_beranda = "primary" if st.session_state.halaman_aktif == "Beranda" else "secondary"
+        btn_type_fitur = "primary" if st.session_state.halaman_aktif == "Fitur" else "secondary"
+        btn_type_tentang = "primary" if st.session_state.halaman_aktif == "Tentang" else "secondary"
+        
+        if st.button("🏠 Beranda", use_container_width=True, type=btn_type_beranda):
             st.session_state.halaman_aktif = "Beranda"
             st.rerun()
-        if st.button("✨ Fitur", use_container_width=True, type="secondary" if st.session_state.halaman_aktif != "Fitur" else "primary"):
+        if st.button("✨ Fitur", use_container_width=True, type=btn_type_fitur):
             st.session_state.halaman_aktif = "Fitur"
             st.rerun()
-        if st.button("ℹ️ Tentang", use_container_width=True, type="secondary" if st.session_state.halaman_aktif != "Tentang" else "primary"):
+        if st.button("ℹ️ Tentang", use_container_width=True, type=btn_type_tentang):
             st.session_state.halaman_aktif = "Tentang"
             st.rerun()
             
@@ -216,18 +230,19 @@ if not st.session_state.mulai:
     
     if st.session_state.halaman_aktif == "Beranda":
         st.markdown(f"""
-        <div class="hero-section">
-            <div style="flex: 1; padding-right: 40px;">
+        <div class="hero-container">
+            <div class="hero-text">
                 <div class="hero-title">Kenali Nominal Uang<br><span>Tanpa Harus Melihat.</span></div>
-                <p style="font-size: 20px; margin-bottom: 30px;">SmartMoney adalah asisten digital cerdas yang membantu teman tunanetra mengenali nominal uang kertas hanya dengan suara.</p>
+                <p style="font-size: 18px; margin-bottom: 30px;">SmartMoney adalah asisten digital cerdas yang membantu teman tunanetra mengenali nominal uang kertas hanya dengan suara.</p>
             </div>
-            <div style="flex: 1; text-align: center;">
-                <img src="https://cdn-icons-png.flaticon.com/512/2489/2489756.png" style="width: 100%; max-width: 400px;" alt="Uang">
+            <div class="hero-image">
+                <img src="https://cdn-icons-png.flaticon.com/512/2489/2489756.png" alt="Uang">
             </div>
         </div>
         """, unsafe_allow_html=True)
         
-        col1, col2, col3 = st.columns([1, 1.5, 1])
+        # Tombol Mulai
+        col1, col2, col3 = st.columns([1, 2, 1])
         with col2:
             if st.button("🚀 MULAI APLIKASI SEKARANG", use_container_width=True):
                 st.session_state.mulai = True
@@ -235,23 +250,20 @@ if not st.session_state.mulai:
 
     elif st.session_state.halaman_aktif == "Fitur":
         st.markdown("<h2 style='text-align: center; margin-bottom: 40px;'>Mengapa SmartMoney?</h2>", unsafe_allow_html=True)
-        col1, col2, col3 = st.columns(3)
-        with col1:
-            st.markdown('<div class="feature-card"><div class="feature-icon">⚡</div><div class="feature-title">Deteksi Cepat</div><p>Hanya butuh waktu sepersekian detik untuk mengenali nominal uang kertas.</p></div>', unsafe_allow_html=True)
-        with col2:
-            st.markdown('<div class="feature-card"><div class="feature-icon">🔊</div><div class="feature-title">Panduan Suara</div><p>Hasil deteksi akan langsung dibacakan melalui suara yang jelas dan ramah.</p></div>', unsafe_allow_html=True)
-        with col3:
-            st.markdown('<div class="feature-card"><div class="feature-icon">♿</div><div class="feature-title">Desain Aksesibel</div><p>Tampilan kontras tinggi dan tombol besar, dirancang khusus untuk tunanetra.</p></div>', unsafe_allow_html=True)
+        # Bikin layout 1 kolom (bertumpuk ke bawah) biar rapi di HP
+        st.markdown('<div class="feature-card" style="margin-bottom: 20px;"><div class="feature-icon">⚡</div><div class="feature-title">Deteksi Cepat</div><p>Hanya butuh waktu sepersekian detik untuk mengenali nominal uang kertas.</p></div>', unsafe_allow_html=True)
+        st.markdown('<div class="feature-card" style="margin-bottom: 20px;"><div class="feature-icon">🔊</div><div class="feature-title">Panduan Suara</div><p>Hasil deteksi akan langsung dibacakan melalui suara yang jelas dan ramah.</p></div>', unsafe_allow_html=True)
+        st.markdown('<div class="feature-card"><div class="feature-icon">♿</div><div class="feature-title">Desain Aksesibel</div><p>Tampilan kontras tinggi dan tombol besar, dirancang khusus untuk tunanetra.</p></div>', unsafe_allow_html=True)
 
     elif st.session_state.halaman_aktif == "Tentang":
         st.markdown("""
-        <div style="text-align: center; padding: 50px 20px;">
+        <div style="text-align: center; padding: 30px 10px;">
             <h2>Tentang SmartMoney</h2>
-            <p style="font-size: 18px; max-width: 800px; margin: 20px auto;">
+            <p style="font-size: 16px; margin: 20px auto;">
                 SmartMoney adalah proyek Tugas Akhir untuk mata kuliah Fisika A. 
                 Aplikasi ini dikembangkan untuk membantu teman-teman tunanetra dalam mengenali nominal uang kertas menggunakan teknologi Computer Vision (CNN) dan Text-to-Speech.
             </p>
-            <p style="font-size: 18px;"><b>Pengembang:</b> Saskia Sabila Khoirunnisa</p>
+            <p style="font-size: 16px;"><b>Pengembang:</b> Saskia Sabila Khoirunnisa</p>
         </div>
         """, unsafe_allow_html=True)
 
@@ -260,13 +272,11 @@ if not st.session_state.mulai:
 # ==========================================
 # 7. HALAMAN APLIKASI (PINDAI UANG)
 # ==========================================
-# Sidebar dihilangkan di halaman ini (karena kondisinya sudah masuk ke st.session_state.mulai == True)
-
-col_nav1, col_nav2 = st.columns([4, 1])
+col_nav1, col_nav2 = st.columns([3, 1])
 with col_nav1:
-    st.markdown("<h2 style='color: #0ea5e9; margin:0;'>💵 SmartMoney - Pindai</h2>", unsafe_allow_html=True)
+    st.markdown("<h2 style='color: #0ea5e9; margin:0;'>💵 Pindai Uang</h2>", unsafe_allow_html=True)
 with col_nav2:
-    if st.button("⬅️ Kembali"):
+    if st.button("⬅️ Kembali", use_container_width=True):
         st.session_state.mulai = False
         st.rerun()
 st.markdown("---")
