@@ -394,39 +394,15 @@ if st.session_state.page != "Pindai":
             st.rerun()
 
 # =====================================
-# 10. FOOTER PROFESIONAL (3 KOLOM)
+# 10. FOOTER
 # =====================================
-st.markdown("""
-<div class="footer" style="
-    text-align: left;
-    display: flex;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 30px;
-    padding: 35px 10px;
-">
-    <div style="flex: 1; min-width: 250px;">
-        <h3 style="color: #0284c7;">💵 SmartMoney</h3>
-        <p style="font-size: 14px;">
-            Asisten digital berbasis CNN yang membantu
-            penyandang tunanetra dan low vision mengenali
-            nominal uang kertas melalui panduan suara.
-        </p>
-    </div>
-
-    <div style="flex: 1; min-width: 150px;">
-        <h4 style="color: #0f172a;">Tautan Cepat</h4>
-        <p style="font-size: 14px;">Beranda</p>
-        <p style="font-size: 14px;">Fitur</p>
-        <p style="font-size: 14px;">Tentang</p>
-        <p style="font-size: 14px;">Deteksi</p>
-    </div>
-
-    <div style="flex: 1; min-width: 200px;">
-        <h4 style="color: #0f172a;">Informasi</h4>
-        <p style="font-size: 14px;">Tugas Akhir Fisika A</p>
-        <p style="font-size: 14px;">Dibuat oleh: Saskia Sabila K.</p>
-        <p style="font-size: 14px;">© 2026 SmartMoney</p>
-    </div>
-</div>
-""", unsafe_allow_html=True)
+st.markdown("---")
+st.markdown(
+    "<div style='text-align: center; color: #64748b; padding: 20px;'>"
+    "<h4 style='color: #0284c7;'>💵 SmartMoney</h4>"
+    "<p style='font-size: 14px;'>Asisten digital berbasis CNN yang membantu penyandang tunanetra mengenali nominal uang kertas.</p>"
+    "<p style='font-size: 14px;'>Tugas Akhir Fisika A - Dibuat oleh Saskia Sabila K.</p>"
+    "<p style='font-size: 12px;'>© 2026 SmartMoney</p>"
+    "</div>", 
+    unsafe_allow_html=True
+)
