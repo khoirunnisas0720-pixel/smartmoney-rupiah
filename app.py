@@ -13,21 +13,20 @@ import gdown
 st.set_page_config(
     page_title="SmartMoney - Deteksi Uang",
     page_icon="💵",
-    layout="wide",
-    initial_sidebar_state="collapsed"
+    layout="wide"
 )
 
 # ==========================================
-# 2. STATE UNTUK TEMA (TERANG/GELAP) & HALAMAN
+# 2. STATE UNTUK TEMA & HALAMAN
 # ==========================================
 if "tema_gelap" not in st.session_state:
     st.session_state.tema_gelap = False
 if "halaman_aktif" not in st.session_state:
-    st.session_state.halaman_aktif = "Beranda" # Beranda, Fitur, Tentang
+    st.session_state.halaman_aktif = "Beranda"
 if "mulai" not in st.session_state:
     st.session_state.mulai = False
 
-# Warna Tema
+# Warna Tema Dinamis
 if st.session_state.tema_gelap:
     bg_color = "#0f172a"
     text_color = "#f8fafc"
@@ -50,48 +49,38 @@ st.markdown(f"""
 html, body, [class*="css"] {{ font-family: 'Poppins', sans-serif; }}
 .stApp {{ background-color: {bg_color}; color: {text_color}; }}
 
-/* Hilangkan elemen Streamlit */
+/* Hilangkan elemen bawaan Streamlit */
 #MainMenu {{visibility: hidden;}}
 footer {{visibility: hidden;}}
 header {{visibility: hidden;}}
-[data-testid="collapsedControl"] {{display: none;}}
-.block-container {{ padding-top: 1rem; padding-bottom: 1rem; max-width: 1200px; }}
+.block-container {{ padding-top: 2rem; padding-bottom: 2rem; max-width: 1200px; }}
 
 /* Warna Teks */
 h1, h2, h3, p, span {{ color: {text_color} !important; }}
 
-/* NAVBAR */
-.navbar {{
-    display: flex; justify-content: space-between; align-items: center;
-    padding: 15px 30px; background: {nav_bg}; border-radius: 15px;
-    border: 1px solid {border_color}; margin-bottom: 30px;
+/* SIDEBAR */
+[data-testid="stSidebar"] {{
+    background-color: {nav_bg} !important;
+    border-right: 1px solid {border_color};
 }}
-.nav-logo {{ font-size: 24px; font-weight: 800; color: #0ea5e9 !important; }}
-.nav-menu {{ display: flex; gap: 20px; font-weight: 600; }}
-
-/* TOMBOL NAVIGASI ATAS (Pura-pura jadi link teks) */
-.nav-btn button {{
-    background: transparent !important; color: {text_color} !important;
-    border: none !important; box-shadow: none !important;
-    font-size: 16px !important; min-height: 30px !important; padding: 0 !important;
-}}
-.nav-btn button:hover {{ color: #0ea5e9 !important; }}
 
 /* TOMBOL UTAMA BESAR */
-.btn-utama button {{
+.stButton > button {{
     background: #0ea5e9 !important; color: white !important; border-radius: 50px !important; border: none !important;
     min-height: 60px !important; font-size: 20px !important; font-weight: 700 !important; 
     box-shadow: 0 10px 20px rgba(14, 165, 233, 0.3) !important; transition: all 0.3s ease !important;
     width: 100% !important;
 }}
-.btn-utama button:hover {{ background: #0284c7 !important; transform: translateY(-3px); }}
+.stButton > button:hover {{ background: #0284c7 !important; transform: translateY(-3px); }}
 
-/* TOMBOL TEMA */
-.btn-tema button {{
-    background: {card_bg} !important; color: {text_color} !important;
-    border: 2px solid {border_color} !important; border-radius: 50px !important;
-    min-height: 40px !important; font-size: 14px !important; width: 100% !important;
+/* TOMBOL SEKUNDER (Menu Sidebar) */
+button[kind="secondary"] {{
+    background: transparent !important; color: {text_color} !important;
+    border: 1px solid {border_color} !important; border-radius: 10px !important;
+    min-height: 45px !important; font-size: 16px !important; text-align: left !important;
+    width: 100% !important; margin-bottom: 5px !important;
 }}
+button[kind="secondary"]:hover {{ border-color: #0ea5e9 !important; color: #0ea5e9 !important; }}
 
 /* KARTU FITUR */
 .feature-card {{
@@ -104,25 +93,23 @@ h1, h2, h3, p, span {{ color: {text_color} !important; }}
 /* KARTU HASIL DETEKSI */
 .result-card {{ background: {card_bg}; padding: 40px 20px; border-radius: 25px; border: 4px solid #0ea5e9; text-align: center; box-shadow: 0 15px 40px rgba(14, 165, 233, 0.2); margin-top: 30px; }}
 .nominal-text {{ font-size: 72px; font-weight: 800; color: #0ea5e9 !important; margin: 10px 0; line-height: 1.1; }}
-.icon-uang {{ font-size: 60px; margin-bottom: 10px; }}
 
 /* KARTU METRIK */
 .metric-card {{ background: {card_bg}; padding: 25px; border-radius: 15px; border: 2px solid {border_color}; text-align: center; }}
 .metric-label {{ font-size: 16px; color: {text_color} !important; font-weight: 600; margin-bottom: 10px; }}
 .metric-value {{ font-size: 32px; color: #0ea5e9 !important; font-weight: 700; }}
 
-/* DESAIN LANDING PAGE */
+/* HERO SECTION */
 .hero-section {{ display: flex; align-items: center; padding: 60px 40px; background: linear-gradient(135deg, {nav_bg} 0%, {card_bg} 100%); border-radius: 30px; margin-bottom: 50px; border: 1px solid {border_color}; }}
 .hero-title {{ font-size: 56px; font-weight: 800; line-height: 1.1; margin-bottom: 20px; }}
 .hero-title span {{ color: #0ea5e9 !important; }}
-.hero-image img {{ width: 100%; max-width: 450px; border-radius: 20px; }}
 
 .footer {{ text-align: center; padding: 40px; color: {text_color} !important; border-top: 1px solid {border_color}; margin-top: 50px; }}
 </style>
 """, unsafe_allow_html=True)
 
 # ==========================================
-# 4. DATA & MODEL
+# 4. FUNGSI & MODEL
 # ==========================================
 defaults = {"riwayat": [], "total_uang": 0, "audio_hasil": None, "hasil_terakhir": None, "audio_pembuka": None, "hash_gambar_aktif": None, "hash_tercatat": []}
 for key, value in defaults.items():
@@ -196,37 +183,37 @@ def prediksi_uang(image):
     return nominal, confidence
 
 # ==========================================
-# 5. TAMPILAN UTAMA (LANDING PAGE ATAU APLIKASI)
+# 5. SIDEBAR NAVIGASI (HANYA MUNCUL DI HALAMAN DEPAN)
+# ==========================================
+if not st.session_state.mulai:
+    with st.sidebar:
+        st.markdown("<h2 style='color: #0ea5e9;'>💵 SmartMoney</h2>", unsafe_allow_html=True)
+        st.markdown("---")
+        
+        # Menu Navigasi
+        if st.button("🏠 Beranda", use_container_width=True, type="secondary" if st.session_state.halaman_aktif != "Beranda" else "primary"):
+            st.session_state.halaman_aktif = "Beranda"
+            st.rerun()
+        if st.button("✨ Fitur", use_container_width=True, type="secondary" if st.session_state.halaman_aktif != "Fitur" else "primary"):
+            st.session_state.halaman_aktif = "Fitur"
+            st.rerun()
+        if st.button("ℹ️ Tentang", use_container_width=True, type="secondary" if st.session_state.halaman_aktif != "Tentang" else "primary"):
+            st.session_state.halaman_aktif = "Tentang"
+            st.rerun()
+            
+        st.markdown("---")
+        
+        # Tombol Tema
+        label_tema = "☀️ Mode Terang" if st.session_state.tema_gelap else "🌙 Mode Gelap"
+        if st.button(label_tema, use_container_width=True, type="secondary"):
+            st.session_state.tema_gelap = not st.session_state.tema_gelap
+            st.rerun()
+
+# ==========================================
+# 6. KONTEN HALAMAN DEPAN (LANDING PAGE)
 # ==========================================
 if not st.session_state.mulai:
     
-    # --- NAVBAR DENGAN MENU YANG BISA DIKLIK ---
-    col_logo, col_beranda, col_fitur, col_tentang, col_tema = st.columns([3, 1, 1, 1, 1.5])
-    with col_logo:
-        st.markdown("<h2 style='color: #0ea5e9; margin:0;'>💵 SmartMoney</h2>", unsafe_allow_html=True)
-    with col_beranda:
-        st.markdown('<div class="nav-btn">', unsafe_allow_html=True)
-        if st.button("Beranda"): st.session_state.halaman_aktif = "Beranda"; st.rerun()
-        st.markdown('</div>', unsafe_allow_html=True)
-    with col_fitur:
-        st.markdown('<div class="nav-btn">', unsafe_allow_html=True)
-        if st.button("Fitur"): st.session_state.halaman_aktif = "Fitur"; st.rerun()
-        st.markdown('</div>', unsafe_allow_html=True)
-    with col_tentang:
-        st.markdown('<div class="nav-btn">', unsafe_allow_html=True)
-        if st.button("Tentang"): st.session_state.halaman_aktif = "Tentang"; st.rerun()
-        st.markdown('</div>', unsafe_allow_html=True)
-    with col_tema:
-        st.markdown('<div class="btn-tema">', unsafe_allow_html=True)
-        label_tema = "☀️ Mode Terang" if st.session_state.tema_gelap else "🌙 Mode Gelap"
-        if st.button(label_tema):
-            st.session_state.tema_gelap = not st.session_state.tema_gelap
-            st.rerun()
-        st.markdown('</div>', unsafe_allow_html=True)
-        
-    st.markdown(f"<hr style='border: 1px solid {border_color}; margin-top: 0;'>", unsafe_allow_html=True)
-
-    # --- KONTEN BERDASARKAN MENU YANG DIKLIK ---
     if st.session_state.halaman_aktif == "Beranda":
         st.markdown(f"""
         <div class="hero-section">
@@ -234,25 +221,23 @@ if not st.session_state.mulai:
                 <div class="hero-title">Kenali Nominal Uang<br><span>Tanpa Harus Melihat.</span></div>
                 <p style="font-size: 20px; margin-bottom: 30px;">SmartMoney adalah asisten digital cerdas yang membantu teman tunanetra mengenali nominal uang kertas hanya dengan suara.</p>
             </div>
-            <div class="hero-image" style="flex: 1; text-align: center;">
-                <img src="https://cdn-icons-png.flaticon.com/512/2489/2489756.png" alt="Ilustrasi Uang">
+            <div style="flex: 1; text-align: center;">
+                <img src="https://cdn-icons-png.flaticon.com/512/2489/2489756.png" style="width: 100%; max-width: 400px;" alt="Uang">
             </div>
         </div>
         """, unsafe_allow_html=True)
         
         col1, col2, col3 = st.columns([1, 1.5, 1])
         with col2:
-            st.markdown('<div class="btn-utama">', unsafe_allow_html=True)
-            if st.button("🚀 MULAI APLIKASI SEKARANG"):
+            if st.button("🚀 MULAI APLIKASI SEKARANG", use_container_width=True):
                 st.session_state.mulai = True
                 st.rerun()
-            st.markdown('</div>', unsafe_allow_html=True)
 
     elif st.session_state.halaman_aktif == "Fitur":
         st.markdown("<h2 style='text-align: center; margin-bottom: 40px;'>Mengapa SmartMoney?</h2>", unsafe_allow_html=True)
         col1, col2, col3 = st.columns(3)
         with col1:
-            st.markdown('<div class="feature-card"><div class="feature-icon">⚡</div><div class="feature-title">Deteksi Cepat</div><p>Hanya butuh waktu sepersekian detik untuk mengenali nominal uang kertas Anda.</p></div>', unsafe_allow_html=True)
+            st.markdown('<div class="feature-card"><div class="feature-icon">⚡</div><div class="feature-title">Deteksi Cepat</div><p>Hanya butuh waktu sepersekian detik untuk mengenali nominal uang kertas.</p></div>', unsafe_allow_html=True)
         with col2:
             st.markdown('<div class="feature-card"><div class="feature-icon">🔊</div><div class="feature-title">Panduan Suara</div><p>Hasil deteksi akan langsung dibacakan melalui suara yang jelas dan ramah.</p></div>', unsafe_allow_html=True)
         with col3:
@@ -269,23 +254,24 @@ if not st.session_state.mulai:
             <p style="font-size: 18px;"><b>Pengembang:</b> Saskia Sabila Khoirunnisa</p>
         </div>
         """, unsafe_allow_html=True)
-        
-    st.stop() # Berhenti di sini jika belum klik mulai
+
+    st.stop() # Berhenti jika belum klik mulai
 
 # ==========================================
-# 6. HALAMAN APLIKASI PINDAI
+# 7. HALAMAN APLIKASI (PINDAI UANG)
 # ==========================================
+# Sidebar dihilangkan di halaman ini (karena kondisinya sudah masuk ke st.session_state.mulai == True)
+
 col_nav1, col_nav2 = st.columns([4, 1])
 with col_nav1:
     st.markdown("<h2 style='color: #0ea5e9; margin:0;'>💵 SmartMoney - Pindai</h2>", unsafe_allow_html=True)
 with col_nav2:
-    st.markdown('<div class="btn-tema">', unsafe_allow_html=True)
-    if st.button("⬅️ Kembali ke Beranda"):
+    if st.button("⬅️ Kembali"):
         st.session_state.mulai = False
         st.rerun()
-    st.markdown('</div>', unsafe_allow_html=True)
 st.markdown("---")
 
+# Tombol Instruksi
 if st.button("🔊 DENGARKAN INSTRUKSI PENGGUNAAN", use_container_width=True):
     st.session_state.audio_pembuka = buat_audio("Selamat datang di SmartMoney. Silakan pilih metode foto atau unggah gambar uang. Tekan tombol proses deteksi, dan aplikasi akan membacakan hasilnya untuk Anda.")
     st.rerun()
@@ -293,6 +279,7 @@ if st.button("🔊 DENGARKAN INSTRUKSI PENGGUNAAN", use_container_width=True):
 if st.session_state.audio_pembuka:
     st.audio(st.session_state.audio_pembuka, format="audio/mp3", autoplay=True)
 
+st.markdown("---")
 sumber = st.radio("Pilih sumber gambar:", ["📸 Kamera Langsung", "📁 Upload dari Galeri"], horizontal=True)
 
 gambar_input = None
@@ -317,8 +304,7 @@ if gambar_input is not None:
             st.image(image, caption="Gambar yang dipindai", use_container_width=True)
 
         with col2:
-            st.markdown('<div class="btn-utama" style="margin-top: 50px;">', unsafe_allow_html=True)
-            if st.button("🚀 PROSES DETEKSI"):
+            if st.button("🚀 PROSES DETEKSI", use_container_width=True):
                 with st.spinner("Sedang menganalisis..."):
                     nominal, confidence = prediksi_uang(image)
                     st.session_state.hasil_terakhir = {"nominal": nominal, "confidence": confidence, "hash": current_hash}
@@ -333,7 +319,6 @@ if gambar_input is not None:
                         st.session_state.audio_hasil = buat_audio(teks)
                     else:
                         st.session_state.audio_hasil = buat_audio("Gambar tidak dikenali dengan jelas. Silakan coba foto kembali.")
-            st.markdown('</div>', unsafe_allow_html=True)
 
         # TAMPILAN HASIL
         hasil = st.session_state.hasil_terakhir
@@ -342,7 +327,7 @@ if gambar_input is not None:
                 nominal = hasil["nominal"]
                 st.markdown(f"""
                 <div class="result-card">
-                    <div class="icon-uang">💵</div>
+                    <div style="font-size: 60px;">💵</div>
                     <h3 style="margin-bottom:0;">Nominal Terdeteksi</h3>
                     <p class="nominal-text">Rp {int(nominal):,}</p>
                     <p style="font-size: 18px;">Skor Keyakinan: {hasil['confidence']:.2f}%</p>
@@ -387,5 +372,4 @@ if st.session_state.riwayat:
         with cols[i % 4]:
             st.info(f"Scan ke-{i+1}: Rp {int(item):,}".replace(",", "."))
 
-# Footer
 st.markdown("<div class='footer'>© 2026 SmartMoney. Dibuat oleh Saskia Sabila Khoirunnisa.</div>", unsafe_allow_html=True)
