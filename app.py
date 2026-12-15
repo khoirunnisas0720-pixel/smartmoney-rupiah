@@ -336,15 +336,15 @@ elif st.session_state.page == "Pindai":
                             st.session_state.total_uang += int(nominal)
                             st.session_state.hash_tercatat.append(gambar_input.getvalue().hex())
                             
-                        else:
-                            st.warning("Gambar kurang jelas atau prediksi kurang meyakinkan.")
-                            audio_peringatan = buat_audio(
-                                "Maaf, uang belum dapat dikenali dengan yakin. "
-                                "Silakan atur kembali posisi uang dan pindai ulang."
-                            )
+                    else:
+                        st.warning("Gambar kurang jelas atau prediksi kurang meyakinkan.")
+                        audio_peringatan = buat_audio(
+                            "Maaf, uang belum dapat dikenali dengan yakin. "
+                            "Silakan atur kembali posisi uang dan pindai ulang."
+                        )
                             
-                            if audio_peringatan:
-                                st.audio(audio_peringatan, format="audio/mp3")
+                        if audio_peringatan:
+                            st.audio(audio_peringatan, format="audio/mp3")
         
         if st.session_state.hasil is not None:
             st.markdown("---")
