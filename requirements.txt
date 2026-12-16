@@ -4,3 +4,4 @@ gtts
 Pillow
 numpy
 gdown
+matplotlib
