@@ -401,13 +401,17 @@ elif st.session_state.page == "Pindai":
             """.replace(",", "."), unsafe_allow_html=True)
             st.info(f"**Tips Aksesibilitas:** {fakta_uang.get(nominal, '')}")
             
-            # --- GRAFIK DISTRIBUSI PROBABILITAS ---
+            # --- GRAFIK DISTRIBUSI PROBABILITAS (FILTER KELAS VALID SAJA) ---
             prob = st.session_state.probabilitas
             if prob is not None:
                 st.markdown("### Distribusi Probabilitas Prediksi")
+                
+                valid_indices = [i for i, c in enumerate(class_names[:len(prob)]) if c.isdigit()]
+                labels_prob = [f"Rp {int(class_names[i]):,}".replace(",", ".") for i in valid_indices]
+                values_prob = [prob[i] * 100 for i in valid_indices]
+                
                 fig_prob, ax_prob = plt.subplots(figsize=(8, 4))
-                labels_prob = [f"Rp {int(c):,}".replace(",", ".") for c in class_names[:len(prob)]]
-                bars_prob = ax_prob.bar(labels_prob, prob * 100, color="#059669")
+                bars_prob = ax_prob.bar(labels_prob, values_prob, color="#059669")
                 ax_prob.set_ylabel("Probabilitas (%)")
                 ax_prob.set_title("Distribusi Probabilitas Tiap Nominal")
                 ax_prob.bar_label(bars_prob, fmt="%.1f%%")
