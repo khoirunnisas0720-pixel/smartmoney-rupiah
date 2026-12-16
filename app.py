@@ -9,9 +9,6 @@ import gdown
 import os
 import matplotlib.pyplot as plt
 from collections import Counter
-import requests
-import pandas as pd
-from datetime import date, timedelta
 
 # =====================================
 # 1. KONFIGURASI & SIDEBAR
@@ -149,79 +146,6 @@ def prediksi_uang(image):
     return nominal, confidence
 
 # =====================================
-# FUNGSI KURS RUPIAH REAL-TIME
-# =====================================
-def tampilkan_kurs_rupiah():
-    st.subheader("5. Kurs Rupiah terhadap Dolar AS")
-    st.write("Informasi perkembangan nilai tukar USD terhadap IDR.")
-
-    try:
-        url_latest = "https://api.frankfurter.dev/v2/rate/usd/idr"
-        response = requests.get(url_latest, timeout=15)
-        response.raise_for_status()
-        data_latest = response.json()
-        kurs = float(data_latest["rate"])
-        tanggal = data_latest["date"]
-
-        st.metric(
-            label="1 USD dalam Rupiah",
-            value=f"Rp {kurs:,.2f}".replace(",", "#").replace(".", ",").replace("#", "."),
-        )
-        st.caption(f"Tanggal data kurs: {tanggal}")
-        st.divider()
-
-        periode = st.selectbox(
-            "Pilih Periode Grafik Kurs",
-            ["7 Hari Terakhir", "1 Bulan Terakhir", "3 Bulan Terakhir", "1 Tahun Terakhir"]
-        )
-
-        jumlah_hari = {
-            "7 Hari Terakhir": 7,
-            "1 Bulan Terakhir": 30,
-            "3 Bulan Terakhir": 90,
-            "1 Tahun Terakhir": 365
-        }
-
-        tanggal_akhir = date.today()
-        tanggal_awal = tanggal_akhir - timedelta(days=jumlah_hari[periode])
-
-        url_riwayat = "https://api.frankfurter.dev/v2/rates"
-        params = {
-            "from": tanggal_awal.isoformat(),
-            "to": tanggal_akhir.isoformat(),
-            "base": "USD",
-            "quotes": "IDR"
-        }
-
-        response = requests.get(url_riwayat, params=params, timeout=20)
-        response.raise_for_status()
-        data_riwayat = response.json()
-
-        if not data_riwayat:
-            st.warning("Data kurs belum tersedia.")
-            return
-
-        df_kurs = pd.DataFrame(data_riwayat)
-        df_kurs["date"] = pd.to_datetime(df_kurs["date"])
-        df_kurs = df_kurs.sort_values("date")
-
-        st.markdown("### Grafik Perkembangan Kurs USD/IDR")
-        grafik = df_kurs.set_index("date")[["rate"]]
-        st.line_chart(grafik, y_label="Nilai Rupiah", x_label="Tanggal")
-
-        st.markdown("### Riwayat Nilai Tukar")
-        df_tampil = df_kurs[["date", "rate"]].copy()
-        df_tampil.columns = ["Tanggal", "Kurs (IDR)"]
-        st.dataframe(df_tampil, use_container_width=True, hide_index=True)
-
-        st.caption(
-            "Sumber: Frankfurter API. "
-            "Kurs merupakan kurs referensi, bukan kuotasi transaksi langsung."
-        )
-    except Exception as e:
-        st.error(f"Gagal mengambil data kurs: {e}")
-
-# =====================================
 # 6. SIDEBAR
 # =====================================
 with st.sidebar:
@@ -301,7 +225,7 @@ elif st.session_state.page == "Edukasi":
 # --- HALAMAN DATA ---
 elif st.session_state.page == "Data":
     st.title("📊 Statistik & Data Uang Rupiah")
-    st.write("Visualisasi data seputar nominal uang kertas Rupiah, kurs, dan hasil pemindaian.")
+    st.write("Visualisasi data seputar nominal uang kertas Rupiah dan hasil pemindaian.")
 
     # --- CARD 1: DISTRIBUSI DATASET ---
     st.markdown("""
@@ -391,10 +315,6 @@ elif st.session_state.page == "Data":
         st.pyplot(fig3, use_container_width=True)
     else:
         st.info("Belum ada riwayat pemindaian. Silakan lakukan pemindaian di halaman 'Pindai Uang' terlebih dahulu untuk melihat grafik.")
-
-    # --- BAGIAN KURS RUPIAH REAL-TIME ---
-    st.markdown("---")
-    tampilkan_kurs_rupiah()
 
 # --- HALAMAN TENTANG ---
 elif st.session_state.page == "Tentang":
