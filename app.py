@@ -36,7 +36,7 @@ for key, value in defaults.items():
         st.session_state[key] = value
 
 # =====================================
-# 3. TAMPILAN WEBSITE (COLORFUL & UNGU)
+# 3. TAMPILAN WEBSITE
 # =====================================
 st.markdown("""
 <style>
@@ -217,22 +217,22 @@ with st.sidebar:
     st.markdown("---")
     
     st.write("**Informasi Akademik**")
-    st.write("📚 Tugas Akhir Fisika A")
-    st.write("👨‍🏫 **Dosen:**")
+    st.write("Tugas Akhir Fisika A")
+    st.write("**Dosen:**")
     st.write("Dr. Selly Feranie, M.Si")
     st.write("Lathifa Nur Ramdhania, M.Sc")
-    st.write("🎓 **Universitas Pendidikan Indonesia**")
-    st.write("👩‍💻 **Dibuat oleh:** Saskia Sabila K.")
+    st.write("**Universitas Pendidikan Indonesia**")
+    st.write("**Dibuat oleh:** Saskia Sabila K.")
     st.markdown("---")
     
     st.write("**Navigasi**")
-    if st.button("🏠 Beranda", use_container_width=True, type="secondary"):
+    if st.button("Beranda", use_container_width=True, type="secondary"):
         st.session_state.page = "Beranda"; st.rerun()
-    if st.button("✨ Fitur", use_container_width=True, type="secondary"):
+    if st.button("Fitur", use_container_width=True, type="secondary"):
         st.session_state.page = "Fitur"; st.rerun()
-    if st.button("💡 Edukasi", use_container_width=True, type="secondary"):
+    if st.button("Edukasi", use_container_width=True, type="secondary"):
         st.session_state.page = "Edukasi"; st.rerun()
-    if st.button("ℹ️ Tentang", use_container_width=True, type="secondary"):
+    if st.button("Tentang", use_container_width=True, type="secondary"):
         st.session_state.page = "Tentang"; st.rerun()
 
 # =====================================
@@ -251,7 +251,7 @@ if st.session_state.page == "Beranda":
     """, unsafe_allow_html=True)
     col1, col2, col3 = st.columns([1, 1.5, 1])
     with col2:
-        if st.button("🚀 MULAI APLIKASI SEKARANG", use_container_width=True, type="primary"):
+        if st.button("MULAI APLIKASI SEKARANG", use_container_width=True, type="primary"):
             st.session_state.page = "Pindai"
             st.rerun()
 
@@ -269,11 +269,11 @@ elif st.session_state.page == "Fitur":
 
 # --- HALAMAN EDUKASI ---
 elif st.session_state.page == "Edukasi":
-    st.title("💡 Fakta & Edukasi Uang Rupiah")
+    st.title("Fakta & Edukasi Uang Rupiah")
     st.write("Pelajari ciri-ciri dan kode tunanetra pada uang kertas.")
     
     pilihan = st.selectbox("Pilih Nominal untuk melihat info & suara:", list(suara_nominal.values()))
-    if st.button("🔊 Dengarkan Info Uang Ini", type="primary"):
+    if st.button("Dengarkan Info Uang Ini", type="primary"):
         key_nominal = [k for k, v in suara_nominal.items() if v == pilihan][0]
         teks = f"{pilihan}. {deskripsi_nominal[key_nominal]}. {fakta_uang[key_nominal]}"
         audio = buat_audio(teks)
@@ -299,9 +299,9 @@ elif st.session_state.page == "Tentang":
 
 # --- HALAMAN APLIKASI PINDAI ---
 elif st.session_state.page == "Pindai":
-    st.title("🔍 Pindai Uang")
+    st.title("Pindai Uang")
     
-    if st.button("🔊 DENGARKAN INSTRUKSI LENGKAP", use_container_width=True, type="secondary"):
+    if st.button("DENGARKAN INSTRUKSI LENGKAP", use_container_width=True, type="secondary"):
         teks_instruksi = "Selamat datang. Pilih sumber gambar, lalu tekan Proses Deteksi. Aplikasi akan membacakan nominal uang."
         st.session_state.audio_instruksi = buat_audio(teks_instruksi)
     
@@ -320,7 +320,7 @@ elif st.session_state.page == "Pindai":
             st.image(image, caption="Gambar yang dipindai", use_container_width=True)
             
         with col_btn:
-            if st.button("🚀 PROSES DETEKSI", use_container_width=True, type="primary"):
+            if st.button("PROSES DETEKSI", use_container_width=True, type="primary"):
                 with st.spinner("Menganalisis gambar..."):
                     nominal, conf = prediksi_uang(image)
                     st.session_state.hasil = nominal
@@ -360,17 +360,17 @@ elif st.session_state.page == "Pindai":
                 </div>
                 """.replace(",", "."), unsafe_allow_html=True)
                 
-                st.info(f"💡 **Tips Aksesibilitas:** {fakta_uang.get(nominal, '')}")
+                st.info(f"**Tips Aksesibilitas:** {fakta_uang.get(nominal, '')}")
 
                 if st.session_state.audio_hasil:
                     st.audio(st.session_state.audio_hasil, format="audio/mp3", autoplay=True)
-                    if st.button("🔊 PUTAR ULANG SUARA HASIL", type="secondary"):
+                    if st.button("PUTAR ULANG SUARA HASIL", type="secondary"):
                         st.audio(st.session_state.audio_hasil, format="audio/mp3", autoplay=True)
             else:
                 st.error(f"Prediksi kurang meyakinkan ({st.session_state.conf:.2f}%). Silakan foto ulang.")
 
     st.markdown("---")
-    st.subheader("💰 Ringkasan Pemindaian")
+    st.subheader("Ringkasan Pemindaian")
     col_metrik1, col_metrik2 = st.columns(2)
     
     with col_metrik1:
@@ -391,7 +391,7 @@ elif st.session_state.page == "Pindai":
     
     col_btn1, col_btn2 = st.columns(2)
     with col_btn1:
-        if st.button("🔊 BACAKAN TOTAL RIWAYAT", use_container_width=True, type="primary"):
+        if st.button("BACAKAN TOTAL RIWAYAT", use_container_width=True, type="primary"):
             if len(st.session_state.riwayat) > 0:
                 teks = f"Total uang yang berhasil Anda pindai adalah {len(st.session_state.riwayat)} lembar. Dengan total nominal Rp {st.session_state.total_uang:,}."
                 audio = buat_audio(teks.replace(",", "."))
@@ -401,7 +401,7 @@ elif st.session_state.page == "Pindai":
                 if audio: st.audio(audio, format="audio/mp3", autoplay=True)
                 
     with col_btn2:
-        if st.button("🗑️ Hapus Semua Riwayat", use_container_width=True, type="secondary"):
+        if st.button("Hapus Semua Riwayat", use_container_width=True, type="secondary"):
             st.session_state.riwayat = []
             st.session_state.total_uang = 0
             st.session_state.hash_tercatat = []
