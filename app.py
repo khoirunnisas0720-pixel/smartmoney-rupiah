@@ -7,7 +7,6 @@ import io
 import hashlib
 import gdown
 import os
-import json
 import matplotlib.pyplot as plt
 from collections import Counter
 
@@ -314,28 +313,6 @@ elif st.session_state.page == "Data":
         ax3.set_title("Riwayat Nominal Uang Tiap Pemindaian")
         ax3.grid(True, linestyle='--', alpha=0.5)
         st.pyplot(fig3, use_container_width=True)
-
-        # Fitur Export/Import Data
-        st.markdown("---")
-        st.subheader("💾 Backup Data")
-        st.write("Simpan data riwayat Anda ke file JSON atau muat kembali.")
-        
-        data_export = json.dumps({
-            "riwayat": riwayat,
-            "total_uang": st.session_state.total_uang
-        })
-        st.download_button("📥 Unduh Data Riwayat (JSON)", data=data_export, file_name="riwayat_smartmoney.json", mime="application/json")
-        
-        uploaded = st.file_uploader("📤 Unggah Kembali Data JSON", type="json")
-        if uploaded is not None:
-            try:
-                data_load = json.load(uploaded)
-                st.session_state.riwayat = data_load.get("riwayat", [])
-                st.session_state.total_uang = data_load.get("total_uang", 0)
-                st.success("Data berhasil dimuat ulang!")
-                st.rerun()
-            except Exception as e:
-                st.error(f"Gagal memuat data: {e}")
     else:
         st.info("Belum ada riwayat pemindaian. Silakan lakukan pemindaian di halaman 'Pindai Uang' terlebih dahulu untuk melihat grafik.")
 
