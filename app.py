@@ -293,7 +293,7 @@ elif st.session_state.page == "Edukasi":
 elif st.session_state.page == "Tentang":
     st.title("Tentang SmartMoney")
     st.write("""
-    SmartMoney adalah proyek Tugas Akhir untuk mata kuliah Fisika A di Universitas Pendidikan Indonesia. 
+    SmartMoney adalah proyek Tugas Akhir untuk mata kuliah Algoritma dan Pemrograman jurusan Fisika di Universitas Pendidikan Indonesia. 
     Aplikasi ini dikembangkan untuk membantu teman-teman tunanetra dalam mengenali nominal uang kertas menggunakan teknologi Computer Vision (CNN) dan Text-to-Speech.
     """)
 
