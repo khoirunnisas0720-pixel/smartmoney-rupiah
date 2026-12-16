@@ -14,8 +14,7 @@ from collections import Counter
 # 1. KONFIGURASI & SIDEBAR
 # =====================================
 st.set_page_config(
-    page_title="SmartMoney - Deteksi Uang",
-    page_icon="💵",
+    page_title="SmartMoney - Deteksi Uang Kertas Rupiah",
     layout="wide",
     initial_sidebar_state="expanded"
 )
@@ -40,7 +39,7 @@ for key, value in defaults.items():
         st.session_state[key] = value
 
 # =====================================
-# 3. TAMPILAN WEBSITE (COLORFUL & UNGU)
+# 3. TAMPILAN WEBSITE
 # =====================================
 st.markdown("""
 <style>
@@ -154,29 +153,29 @@ with st.sidebar:
     st.write("Asisten digital berbasis CNN untuk tunanetra.")
     st.markdown("---")
     st.write("**Informasi Akademik**")
-    st.write("📚 Tugas Akhir Algoritma Pemrograman")
-    st.write("👨‍🏫 **Dosen:**")
+    st.write("Tugas Akhir Algoritma Pemrograman")
+    st.write("**Dosen:**")
     st.write("Dr. Selly Feranie, M.Si")
     st.write("Lathifa Nur Ramdhania, M.Sc")
-    st.write("🎓 **Universitas Pendidikan Indonesia**")
-    st.write("👩‍💻 **Dibuat oleh:** Saskia Sabila K.")
+    st.write("**Universitas Pendidikan Indonesia**")
+    st.write("**Dibuat oleh:** Saskia Sabila K.")
     st.markdown("---")
     st.write("**Navigasi**")
-    if st.button("🏠 Beranda", use_container_width=True, type="secondary"):
+    if st.button("Beranda", use_container_width=True, type="secondary"):
         st.session_state.page = "Beranda"; st.rerun()
-    if st.button("✨ Fitur", use_container_width=True, type="secondary"):
+    if st.button("Fitur", use_container_width=True, type="secondary"):
         st.session_state.page = "Fitur"; st.rerun()
-    if st.button("💡 Edukasi", use_container_width=True, type="secondary"):
+    if st.button("Edukasi", use_container_width=True, type="secondary"):
         st.session_state.page = "Edukasi"; st.rerun()
-    if st.button("📊 Data", use_container_width=True, type="secondary"):
+    if st.button("Data", use_container_width=True, type="secondary"):
         st.session_state.page = "Data"; st.rerun()
-    if st.button("ℹ️ Tentang", use_container_width=True, type="secondary"):
+    if st.button("Tentang", use_container_width=True, type="secondary"):
         st.session_state.page = "Tentang"; st.rerun()
 
 # =====================================
 # 7. KONTEN HALAMAN
 # =====================================
-st.markdown('<h1 style="color: #6d28d9; font-size: 32px;">💵 SmartMoney</h1>', unsafe_allow_html=True)
+st.markdown('<h1 style="color: #6d28d9; font-size: 32px;">SmartMoney</h1>', unsafe_allow_html=True)
 st.markdown("---")
 
 # --- HALAMAN BERANDA ---
@@ -184,12 +183,12 @@ if st.session_state.page == "Beranda":
     st.markdown("""
     <div class="hero-card">
         <h1 style="color: #4c1d95; font-size: 40px;">Kenali Nominal Uang<br><span style="color: #8b5cf6;">Tanpa Harus Melihat.</span></h1>
-        <p style="font-size: 17px; color: #475569;">SmartMoney adalah asisten digital cerdas yang membantu teman tunanetra mengenali nominal uang kertas hanya dengan suara.</p>
+        <p style="font-size: 17px; color: #475569;">SmartMoney adalah aplikasi yang membantu teman tunanetra mengenali nominal uang kertas hanya dengan suara.</p>
     </div>
     """, unsafe_allow_html=True)
     col1, col2, col3 = st.columns([1, 1.5, 1])
     with col2:
-        if st.button("🚀 MULAI APLIKASI SEKARANG", use_container_width=True, type="primary"):
+        if st.button("MULAI APLIKASI SEKARANG", use_container_width=True, type="primary"):
             st.session_state.page = "Pindai"
             st.rerun()
 
@@ -204,10 +203,10 @@ elif st.session_state.page == "Fitur":
 
 # --- HALAMAN EDUKASI ---
 elif st.session_state.page == "Edukasi":
-    st.title("💡 Fakta & Edukasi Uang Rupiah")
+    st.title("Fakta & Edukasi Uang Rupiah")
     st.write("Pelajari ciri-ciri dan kode tunanetra pada uang kertas.")
     pilihan = st.selectbox("Pilih Nominal untuk melihat info & suara:", list(suara_nominal.values()))
-    if st.button("🔊 Dengarkan Info Uang Ini", type="primary"):
+    if st.button("Dengarkan Info Uang Ini", type="primary"):
         key_nominal = [k for k, v in suara_nominal.items() if v == pilihan][0]
         teks = f"{pilihan}. {deskripsi_nominal[key_nominal]}. {fakta_uang[key_nominal]}"
         audio = buat_audio(teks)
@@ -224,7 +223,7 @@ elif st.session_state.page == "Edukasi":
 
 # --- HALAMAN DATA ---
 elif st.session_state.page == "Data":
-    st.title("📊 Statistik & Data Uang Rupiah")
+    st.title("Statistik & Data Uang Rupiah")
     st.write("Visualisasi data seputar nominal uang kertas Rupiah dan hasil pemindaian.")
 
     # --- CARD 1: DISTRIBUSI DATASET ---
@@ -319,20 +318,20 @@ elif st.session_state.page == "Data":
 # --- HALAMAN TENTANG ---
 elif st.session_state.page == "Tentang":
     st.title("Tentang SmartMoney")
-    st.write("SmartMoney adalah proyek Tugas Akhir untuk mata kulliah Algoritma Pemrograman di Universitas Pendidikan Indonesia. Aplikasi ini dikembangkan untuk membantu teman-teman tunanetra dalam mengenali nominal uang kertas menggunakan teknologi Computer Vision (CNN) dan Text-to-Speech.")
+    st.write("SmartMoney adalah proyek Tugas Akhir untuk mata kulliah Algoritma Pemrograman Jurusan Fisika di Universitas Pendidikan Indonesia. Aplikasi ini dikembangkan untuk membantu teman-teman tunanetra dalam mengenali nominal uang kertas menggunakan teknologi Computer Vision (CNN) dan Text-to-Speech.")
 
 # --- HALAMAN PINDAI ---
 elif st.session_state.page == "Pindai":
-    st.title("🔍 Pindai Uang")
+    st.title("Pindai Uang")
     
-    if st.button("🔊 DENGARKAN INSTRUKSI LENGKAP", use_container_width=True, type="secondary"):
+    if st.button("DENGARKAN INSTRUKSI LENGKAP", use_container_width=True, type="secondary"):
         st.session_state.audio_instruksi = buat_audio("Selamat datang. Pilih sumber gambar, lalu tekan Proses Deteksi.")
     
     if st.session_state.audio_instruksi:
         st.audio(st.session_state.audio_instruksi, format="audio/mp3", autoplay=True)
 
     st.markdown("---")
-    sumber = st.radio("Pilih sumber gambar:", ["📸 Kamera Langsung", "📁 Upload dari Galeri"], horizontal=True)
+    sumber = st.radio("Pilih sumber gambar:", ["Kamera Langsung", "Upload dari Galeri"], horizontal=True)
 
     if st.session_state.get("sumber_terakhir") != sumber:
         st.session_state.hasil = None
@@ -360,7 +359,7 @@ elif st.session_state.page == "Pindai":
             st.image(image, caption="Gambar yang dipindai", use_container_width=True)
             
         with col_btn:
-            if st.button("🚀 PROSES DETEKSI", use_container_width=True, type="primary"):
+            if st.button("PROSES DETEKSI", use_container_width=True, type="primary"):
                 with st.spinner("Menganalisis gambar..."):
                     nominal, conf = prediksi_uang(image)
                     st.session_state.hasil = nominal
@@ -391,16 +390,16 @@ elif st.session_state.page == "Pindai":
                 <p style="font-size: 18px; color: #0f172a; font-weight: 600;">{deskripsi_nominal.get(nominal, '')}</p>
             </div>
             """.replace(",", "."), unsafe_allow_html=True)
-            st.info(f"💡 **Tips Aksesibilitas:** {fakta_uang.get(nominal, '')}")
+            st.info(f"**Tips Aksesibilitas:** {fakta_uang.get(nominal, '')}")
             if st.session_state.audio_hasil:
                 st.audio(st.session_state.audio_hasil, format="audio/mp3", autoplay=True)
-                if st.button("🔊 PUTAR ULANG SUARA HASIL", type="secondary"):
+                if st.button("PUTAR ULANG SUARA HASIL", type="secondary"):
                     st.audio(st.session_state.audio_hasil, format="audio/mp3", autoplay=True)
         elif st.session_state.hasil is not None and st.session_state.conf < 70:
             st.error(f"Prediksi kurang meyakinkan ({st.session_state.conf:.2f}%). Silakan foto ulang.")
 
     st.markdown("---")
-    st.subheader("💰 Ringkasan Pemindaian")
+    st.subheader("Ringkasan Pemindaian")
     col_metrik1, col_metrik2 = st.columns(2)
     with col_metrik1:
         st.markdown(f"<div class='metric-card'><div class='metric-title'>Total Nominal Dipindai</div><div class='metric-value' style='color: #8b5cf6;'>Rp {st.session_state.total_uang:,}</div></div>".replace(",", "."), unsafe_allow_html=True)
@@ -409,7 +408,7 @@ elif st.session_state.page == "Pindai":
     
     col_btn1, col_btn2 = st.columns(2)
     with col_btn1:
-        if st.button("🔊 BACAKAN TOTAL RIWAYAT", use_container_width=True, type="primary"):
+        if st.button("BACAKAN TOTAL RIWAYAT", use_container_width=True, type="primary"):
             if len(st.session_state.riwayat) > 0:
                 teks = f"Total uang yang berhasil Anda pindai adalah {len(st.session_state.riwayat)} lembar. Dengan total nominal Rp {st.session_state.total_uang:,}."
                 audio = buat_audio(teks.replace(",", "."))
@@ -418,7 +417,7 @@ elif st.session_state.page == "Pindai":
                 audio = buat_audio("Belum ada uang yang dipindai.")
                 if audio: st.audio(audio, format="audio/mp3", autoplay=True)
     with col_btn2:
-        if st.button("🗑️ Hapus Semua Riwayat", use_container_width=True, type="secondary"):
+        if st.button("Hapus Semua Riwayat", use_container_width=True, type="secondary"):
             st.session_state.riwayat = []
             st.session_state.total_uang = 0
             st.session_state.hash_tercatat = []
@@ -430,4 +429,4 @@ elif st.session_state.page == "Pindai":
 # 8. FOOTER SIMPLE
 # =====================================
 st.markdown("---")
-st.caption("© 2026 SmartMoney. Dibuat oleh Saskia Sabila Khoirunnisa. All Rights Reserved.")
+st.caption("© 2026 SmartMoney. All Rights Reserved.")
