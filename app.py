@@ -8,13 +8,13 @@ import hashlib
 import gdown
 import os
 import matplotlib.pyplot as plt
+from collections import Counter
 
 # =====================================
 # 1. KONFIGURASI & SIDEBAR
 # =====================================
 st.set_page_config(
     page_title="SmartMoney - Deteksi Uang",
-    page_icon="💵",
     layout="wide",
     initial_sidebar_state="expanded"
 )
@@ -217,63 +217,61 @@ elif st.session_state.page == "Edukasi":
 
 # --- HALAMAN DATA ---
 elif st.session_state.page == "Data":
-    st.title("Statistik & Data Pemindaian")
-    st.write("Visualisasi data berdasarkan hasil pemindaian yang telah dilakukan.")
+    st.title("Statistik & Data Uang Rupiah")
+    st.write("Visualisasi data seputar nominal uang kertas Rupiah dan hasil pemindaian.")
 
-    riwayat = st.session_state.riwayat
-    total_uang = st.session_state.total_uang
-
-    # Kartu Total Nominal
-    st.markdown(f"""
-    <div class="metric-card" style="text-align: center;">
-        <div style="font-size: 18px; color: #64748b; font-weight: 600;">Total Seluruh Nominal Uang Berhasil Dipindai</div>
-        <div style="font-size: 42px; color: #8b5cf6; font-weight: 800; margin-top: 10px;">Rp {total_uang:,}</div>
-    </div>
-    """.replace(",", "."), unsafe_allow_html=True)
+    # --- GRAFIK 1: DISTRIBUSI DATASET ---
+    st.subheader("1. Distribusi Dataset Training")
+    nominal_ds = ["Rp 1.000", "Rp 2.000", "Rp 5.000", "Rp 10.000", "Rp 20.000", "Rp 50.000", "Rp 100.000"]
+    jumlah_ds = [334, 344, 344, 344, 344, 344, 344]
+    fig1, ax1 = plt.subplots(figsize=(10, 4))
+    bars1 = ax1.bar(nominal_ds, jumlah_ds, color="#8b5cf6")
+    ax1.set_ylabel("Jumlah Gambar")
+    ax1.set_title("Distribusi Data Latih per Nominal Uang")
+    ax1.bar_label(bars1)
+    plt.xticks(rotation=30)
+    st.pyplot(fig1)
 
     st.markdown("---")
 
+    # --- KARTU TOTAL NOMINAL ---
+    st.subheader("2. Ringkasan Pemindaian")
+    st.markdown(f"""
+    <div class="metric-card" style="text-align: center;">
+        <div style="font-size: 18px; color: #64748b; font-weight: 600;">Total Seluruh Nominal Uang Berhasil Dipindai</div>
+        <div style="font-size: 42px; color: #8b5cf6; font-weight: 800; margin-top: 10px;">Rp {st.session_state.total_uang:,}</div>
+    </div>
+    """.replace(",", "."), unsafe_allow_html=True)
+
+    riwayat = st.session_state.riwayat
     if len(riwayat) > 0:
-        # Grafik 1: Nominal Paling Sering Terdeteksi
-        st.subheader("1. Nominal Paling Sering Terdeteksi")
-        from collections import Counter
+        st.markdown("---")
+        st.subheader("3. Nominal Paling Sering Terdeteksi")
         hitung = Counter(riwayat)
-        
-        # Urutkan berdasarkan nominal
         nominal_urut = [str(x) for x in sorted([1000, 2000, 5000, 10000, 20000, 50000, 100000])]
         label_nominal = [f"Rp {int(n):,}".replace(",", ".") for n in nominal_urut if n in hitung]
         jumlah_terdeteksi = [hitung[n] for n in nominal_urut if n in hitung]
         
-        fig, ax = plt.subplots(figsize=(10, 4))
-        bars = ax.bar(label_nominal, jumlah_terdeteksi, color="#8b5cf6")
-        ax.set_ylabel("Jumlah Terdeteksi")
-        ax.set_title("Frekuensi Kemunculan Tiap Nominal")
-        ax.bar_label(bars)
-        st.pyplot(fig)
+        fig2, ax2 = plt.subplots(figsize=(10, 4))
+        bars2 = ax2.bar(label_nominal, jumlah_terdeteksi, color="#8b5cf6")
+        ax2.set_ylabel("Jumlah Terdeteksi")
+        ax2.set_title("Frekuensi Kemunculan Tiap Nominal")
+        ax2.bar_label(bars2)
+        st.pyplot(fig2)
 
         st.markdown("---")
-
-        # Grafik 2: Jumlah Pemindaian Berdasarkan Riwayat
-        st.subheader("2. Jumlah Pemindaian Berdasarkan Urutan Scan")
+        st.subheader("4. Jumlah Pemindaian Berdasarkan Urutan Scan")
         urutan = list(range(1, len(riwayat) + 1))
         nilai_scan = [int(x) for x in riwayat]
-        
-        fig2, ax2 = plt.subplots(figsize=(10, 4))
-        ax2.plot(urutan, nilai_scan, marker='o', linestyle='-', color='#0284c7', linewidth=2)
-        ax2.set_xlabel("Scan ke-")
-        ax2.set_ylabel("Nominal Uang (Rupiah)")
-        ax2.set_title("Riwayat Nominal Uang Tiap Pemindaian")
-        ax2.grid(True, linestyle='--', alpha=0.5)
-        st.pyplot(fig2)
-        
+        fig3, ax3 = plt.subplots(figsize=(10, 4))
+        ax3.plot(urutan, nilai_scan, marker='o', linestyle='-', color='#0284c7', linewidth=2)
+        ax3.set_xlabel("Scan ke-")
+        ax3.set_ylabel("Nominal Uang (Rupiah)")
+        ax3.set_title("Riwayat Nominal Uang Tiap Pemindaian")
+        ax3.grid(True, linestyle='--', alpha=0.5)
+        st.pyplot(fig3)
     else:
         st.info("Belum ada riwayat pemindaian. Silakan lakukan pemindaian di halaman 'Pindai Uang' terlebih dahulu untuk melihat grafik.")
-        st.markdown("""
-        <div style="text-align: center; padding: 50px;">
-            <div style="font-size: 60px;">📊</div>
-            <p style="font-size: 18px; color: #64748b;">Grafik akan muncul setelah Anda memindai uang.</p>
-        </div>
-        """, unsafe_allow_html=True)
 
 # --- HALAMAN TENTANG ---
 elif st.session_state.page == "Tentang":
@@ -355,7 +353,7 @@ elif st.session_state.page == "Pindai":
             st.info(f"**Tips Aksesibilitas:** {fakta_uang.get(nominal, '')}")
             if st.session_state.audio_hasil:
                 st.audio(st.session_state.audio_hasil, format="audio/mp3", autoplay=True)
-                if st.button("PUTAR ULANG SUARA HASIL", type="secondary"):
+                if st.button("🔊 PUTAR ULANG SUARA HASIL", type="secondary"):
                     st.audio(st.session_state.audio_hasil, format="audio/mp3", autoplay=True)
         elif st.session_state.hasil is not None and st.session_state.conf < 70:
             st.error(f"Prediksi kurang meyakinkan ({st.session_state.conf:.2f}%). Silakan foto ulang.")
