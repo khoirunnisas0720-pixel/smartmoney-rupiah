@@ -39,34 +39,33 @@ for key, value in defaults.items():
         st.session_state[key] = value
 
 # =====================================
-# 3. TAMPILAN WEBSITE
+# 3. TAMPILAN WEBSITE 
 # =====================================
 st.markdown("""
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
 html, body, [class*="css"] { font-family: 'Poppins', sans-serif; }
-.stApp { background: linear-gradient(135deg, #f3e8ff 0%, #e0e7ff 100%); color: #1e293b; }
-[data-testid="stSidebar"] { background: linear-gradient(180deg, #6d28d9 0%, #4c1d95 100%); color: white; }
+.stApp { background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%); color: #064e3b; }
+[data-testid="stSidebar"] { background: linear-gradient(180deg, #065f46 0%, #064e3b 100%); color: white; }
 [data-testid="stSidebar"] h1, [data-testid="stSidebar"] h2, [data-testid="stSidebar"] h3, [data-testid="stSidebar"] p, [data-testid="stSidebar"] span { color: white !important; }
 
 div[data-testid="stButton"] > button { border-radius: 10px; font-weight: 700; font-size: 16px; transition: 0.3s; border: none; }
-button[kind="secondary"]:nth-of-type(1) { background: #3b82f6 !important; color: white !important; } 
-button[kind="secondary"]:nth-of-type(2) { background: #10b981 !important; color: white !important; }
-button[kind="secondary"]:nth-of-type(3) { background: #f59e0b !important; color: white !important; }
-button[kind="secondary"]:nth-of-type(4) { background: #06b6d4 !important; color: white !important; }
-button[kind="secondary"]:nth-of-type(5) { background: #ec4899 !important; color: white !important; }
-button[kind="primary"] { background: #8b5cf6 !important; color: white !important; }
+button[kind="secondary"]:nth-of-type(1) { background: #059669 !important; color: white !important; }
+button[kind="secondary"]:nth-of-type(2) { background: #d97706 !important; color: white !important; }
+button[kind="secondary"]:nth-of-type(3) { background: #10b981 !important; color: white !important; }
+button[kind="secondary"]:nth-of-type(4) { background: #ca8a04 !important; color: white !important; }
+button[kind="secondary"]:nth-of-type(5) { background: #0891b2 !important; color: white !important; }
+button[kind="secondary"]:nth-of-type(6) { background: #65a30d !important; color: white !important; }
+button[kind="primary"] { background: #059669 !important; color: white !important; }
 
-.hero-card, .metric-card, .result-card { background: rgba(255, 255, 255, 0.9); border-radius: 20px; padding: 30px; box-shadow: 0 10px 25px rgba(109, 40, 217, 0.15); border: 1px solid #d8b4fe; margin-bottom: 20px; }
-.result-card { border: 4px solid #8b5cf6; text-align: center; }
-.nominal-text { font-size: 60px; font-weight: 800; color: #8b5cf6; margin: 10px 0; line-height: 1.1; }
-.fakta-card { background: linear-gradient(135deg, #f5f3ff 0%, #ede9fe 100%); padding: 25px; border-radius: 15px; border-left: 6px solid #8b5cf6; margin-bottom: 15px; }
-.fakta-card h3 { color: #6d28d9; margin-top: 0; }
-
-/* Kartu Statistik dengan Ikon */
-.stat-card { display: flex; align-items: center; gap: 20px; background: white; padding: 20px; border-radius: 15px; margin-bottom: 20px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); }
+.hero-card, .metric-card, .result-card { background: rgba(255, 255, 255, 0.95); border-radius: 20px; padding: 30px; box-shadow: 0 10px 25px rgba(6, 95, 70, 0.12); border: 1px solid #a7f3d0; margin-bottom: 20px; }
+.result-card { border: 4px solid #059669; text-align: center; }
+.nominal-text { font-size: 60px; font-weight: 800; color: #059669; margin: 10px 0; line-height: 1.1; }
+.fakta-card { background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%); padding: 25px; border-radius: 15px; border-left: 6px solid #059669; margin-bottom: 15px; }
+.fakta-card h3 { color: #065f46; margin-top: 0; }
+.stat-card { display: flex; align-items: center; gap: 20px; background: white; padding: 20px; border-radius: 15px; margin-bottom: 20px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); border-left: 5px solid #d97706; }
 .stat-icon { font-size: 50px; }
-.stat-title { margin: 0; color: #0f172a; font-weight: 700; font-size: 20px; }
+.stat-title { margin: 0; color: #064e3b; font-weight: 700; font-size: 20px; }
 .stat-desc { margin: 5px 0 0 0; color: #64748b; font-size: 14px; }
 </style>
 """, unsafe_allow_html=True)
@@ -152,18 +151,6 @@ with st.sidebar:
     st.title("SmartMoney")
     st.write("Asisten digital berbasis CNN untuk tunanetra.")
     st.markdown("---")
-    st.write("**Informasi Akademik**")
-    st.write("**Nama:** Saskia Sabila K.")
-    st.write("**NIM:** 2607537")
-    st.write("**Mata Kuliah:** Algoritma Pemrograman")
-    st.write("**Kelas:** Fisika-1A")
-    st.write("**Program Studi:** Fisika")
-    st.write("**Dosen Pengampu:**")
-    st.write("Dr. Selly Feranie, M.Si")
-    st.write("Lathifa Nur Ramdhania, M.Sc")
-    st.write("**Universitas Pendidikan Indonesia**")
-    st.write("**Tahun Akademik:** 2026/2027")
-    st.markdown("---")
     st.write("**Navigasi**")
     if st.button("Beranda", use_container_width=True, type="secondary"):
         st.session_state.page = "Beranda"; st.rerun()
@@ -175,18 +162,20 @@ with st.sidebar:
         st.session_state.page = "Data"; st.rerun()
     if st.button("Tentang", use_container_width=True, type="secondary"):
         st.session_state.page = "Tentang"; st.rerun()
+    if st.button("Akademik", use_container_width=True, type="secondary"):
+        st.session_state.page = "Akademik"; st.rerun()
 
 # =====================================
 # 7. KONTEN HALAMAN
 # =====================================
-st.markdown('<h1 style="color: #6d28d9; font-size: 32px;">SmartMoney</h1>', unsafe_allow_html=True)
+st.markdown('<h1 style="color: #065f46; font-size: 32px;">SmartMoney</h1>', unsafe_allow_html=True)
 st.markdown("---")
 
 # --- HALAMAN BERANDA ---
 if st.session_state.page == "Beranda":
     st.markdown("""
     <div class="hero-card">
-        <h1 style="color: #4c1d95; font-size: 40px;">Kenali Nominal Uang<br><span style="color: #8b5cf6;">Tanpa Harus Melihat.</span></h1>
+        <h1 style="color: #065f46; font-size: 40px;">Kenali Nominal Uang<br><span style="color: #059669;">Tanpa Harus Melihat.</span></h1>
         <p style="font-size: 17px; color: #475569;">SmartMoney adalah aplikasi yang membantu teman tunanetra mengenali nominal uang kertas hanya dengan suara.</p>
     </div>
     """, unsafe_allow_html=True)
@@ -198,16 +187,15 @@ if st.session_state.page == "Beranda":
 
 # --- HALAMAN FITUR ---
 elif st.session_state.page == "Fitur":
-    st.title("Mengapa SmartMoney?")
-    st.write("")
+    st.write("Mengapa SmartMoney?")
     col1, col2, col3 = st.columns(3)
-    with col1: st.markdown('<div class="metric-card"><h2 style="font-size: 40px; margin:0;">⚡</h2><h3 style="color: #8b5cf6;">Deteksi Cepat</h3><p>Hanya butuh waktu sepersekian detik untuk mengenali nominal uang.</p></div>', unsafe_allow_html=True)
-    with col2: st.markdown('<div class="metric-card"><h2 style="font-size: 40px; margin:0;">🔊</h2><h3 style="color: #8b5cf6;">Panduan Suara</h3><p>Hasil deteksi langsung dibacakan dengan suara yang jelas.</p></div>', unsafe_allow_html=True)
-    with col3: st.markdown('<div class="metric-card"><h2 style="font-size: 40px; margin:0;">♿</h2><h3 style="color: #8b5cf6;">Desain Aksesibel</h3><p>Tampilan kontras tinggi dan tombol besar untuk tunanetra.</p></div>', unsafe_allow_html=True)
+    with col1: st.markdown('<div class="metric-card"><h2 style="font-size: 40px; margin:0;">⚡</h2><h3 style="color: #059669;">Deteksi Cepat</h3><p>Hanya butuh waktu sepersekian detik untuk mengenali nominal uang.</p></div>', unsafe_allow_html=True)
+    with col2: st.markdown('<div class="metric-card"><h2 style="font-size: 40px; margin:0;">🔊</h2><h3 style="color: #059669;">Panduan Suara</h3><p>Hasil deteksi langsung dibacakan dengan suara yang jelas.</p></div>', unsafe_allow_html=True)
+    with col3: st.markdown('<div class="metric-card"><h2 style="font-size: 40px; margin:0;">♿</h2><h3 style="color: #059669;">Desain Aksesibel</h3><p>Tampilan kontras tinggi dan tombol besar untuk tunanetra.</p></div>', unsafe_allow_html=True)
 
 # --- HALAMAN EDUKASI ---
 elif st.session_state.page == "Edukasi":
-    st.title("Fakta & Edukasi Uang Rupiah")
+    st.write("Fakta & Edukasi Uang Rupiah")
     st.write("Pelajari ciri-ciri dan kode tunanetra pada uang kertas.")
     pilihan = st.selectbox("Pilih Nominal untuk melihat info & suara:", list(suara_nominal.values()))
     if st.button("Dengarkan Info Uang Ini", type="primary"):
@@ -227,10 +215,8 @@ elif st.session_state.page == "Edukasi":
 
 # --- HALAMAN DATA ---
 elif st.session_state.page == "Data":
-    st.title("Statistik & Data Uang Rupiah")
-    st.write("Visualisasi data seputar nominal uang kertas Rupiah dan hasil pemindaian.")
+    st.write("Statistik & Data Uang Rupiah")
 
-    # --- CARD 1: DISTRIBUSI DATASET ---
     st.markdown("""
     <div class="stat-card">
         <div class="stat-icon">📊</div>
@@ -244,7 +230,7 @@ elif st.session_state.page == "Data":
     nominal_ds = ["Rp 1.000", "Rp 2.000", "Rp 5.000", "Rp 10.000", "Rp 20.000", "Rp 50.000", "Rp 100.000"]
     jumlah_ds = [334, 344, 344, 344, 344, 344, 344]
     fig1, ax1 = plt.subplots(figsize=(8, 4))
-    bars1 = ax1.bar(nominal_ds, jumlah_ds, color="#8b5cf6")
+    bars1 = ax1.bar(nominal_ds, jumlah_ds, color="#059669")
     ax1.set_ylabel("Jumlah Gambar")
     ax1.set_title("Distribusi Data Latih per Nominal Uang")
     ax1.bar_label(bars1)
@@ -253,7 +239,6 @@ elif st.session_state.page == "Data":
 
     st.markdown("---")
 
-    # --- CARD 2: RINGKASAN PEMINDAIAN ---
     st.markdown(f"""
     <div class="stat-card">
         <div class="stat-icon">💰</div>
@@ -266,7 +251,7 @@ elif st.session_state.page == "Data":
 
     st.markdown(f"""
     <div class="metric-card" style="text-align: center;">
-        <div style="font-size: 42px; color: #8b5cf6; font-weight: 800;">Rp {st.session_state.total_uang:,}</div>
+        <div style="font-size: 42px; color: #059669; font-weight: 800;">Rp {st.session_state.total_uang:,}</div>
     </div>
     """.replace(",", "."), unsafe_allow_html=True)
 
@@ -289,7 +274,7 @@ elif st.session_state.page == "Data":
         jumlah_terdeteksi = [hitung[n] for n in nominal_urut if n in hitung]
 
         fig2, ax2 = plt.subplots(figsize=(8, 4))
-        bars2 = ax2.bar(label_nominal, jumlah_terdeteksi, color="#8b5cf6")
+        bars2 = ax2.bar(label_nominal, jumlah_terdeteksi, color="#059669")
         ax2.set_ylabel("Jumlah Terdeteksi")
         ax2.set_title("Frekuensi Kemunculan Tiap Nominal")
         ax2.bar_label(bars2)
@@ -310,7 +295,7 @@ elif st.session_state.page == "Data":
         urutan = list(range(1, len(riwayat) + 1))
         nilai_scan = [int(x) for x in riwayat]
         fig3, ax3 = plt.subplots(figsize=(8, 4))
-        ax3.plot(urutan, nilai_scan, marker='o', linestyle='-', color='#0284c7', linewidth=2)
+        ax3.plot(urutan, nilai_scan, marker='o', linestyle='-', color='#059669', linewidth=2)
         ax3.set_xlabel("Scan ke-")
         ax3.set_ylabel("Nominal Uang (Rupiah)")
         ax3.set_title("Riwayat Nominal Uang Tiap Pemindaian")
@@ -321,12 +306,28 @@ elif st.session_state.page == "Data":
 
 # --- HALAMAN TENTANG ---
 elif st.session_state.page == "Tentang":
-    st.title("Tentang SmartMoney")
-    st.write("SmartMoney adalah proyek Tugas Akhir untuk mata kulliah Algoritma Pemrograman Jurusan Fisika di Universitas Pendidikan Indonesia. Aplikasi ini dikembangkan untuk membantu teman-teman tunanetra dalam mengenali nominal uang kertas menggunakan teknologi Computer Vision (CNN) dan Text-to-Speech.")
+    st.write("SmartMoney adalah proyek Tugas Akhir untuk mata kuliah Algoritma Pemrograman Jurusan Fisika di Universitas Pendidikan Indonesia. Aplikasi ini dikembangkan untuk membantu teman-teman tunanetra dalam mengenali nominal uang kertas menggunakan teknologi Computer Vision (CNN) dan Text-to-Speech.")
+
+# --- HALAMAN AKADEMIK (1 KOLOM, TANPA SUB-HEADER) ---
+elif st.session_state.page == "Akademik":
+    st.markdown("""
+    <div class="metric-card">
+        <p><b>Nama:</b> Saskia Sabila K.</p>
+        <p><b>NIM:</b> 2607537</p>
+        <p><b>Mata Kuliah:</b> Algoritma Pemrograman</p>
+        <p><b>Kelas:</b> Fisika-1A</p>
+        <p><b>Program Studi:</b> Fisika</p>
+        <p><b>Dosen Pengampu:</b></p>
+        <p>Dr. Selly Feranie, M.Si</p>
+        <p>Lathifa Nur Ramdhania, M.Sc</p>
+        <p><b>Universitas Pendidikan Indonesia</b></p>
+        <p><b>Tahun Akademik:</b> 2026/2027</p>
+    </div>
+    """, unsafe_allow_html=True)
 
 # --- HALAMAN PINDAI ---
 elif st.session_state.page == "Pindai":
-    st.title("Pindai Uang")
+    st.write("Pindai Uang")
     
     if st.button("DENGARKAN INSTRUKSI LENGKAP", use_container_width=True, type="secondary"):
         st.session_state.audio_instruksi = buat_audio("Selamat datang. Pilih sumber gambar, lalu tekan Proses Deteksi.")
@@ -344,7 +345,7 @@ elif st.session_state.page == "Pindai":
         st.session_state.hash_gambar_aktif = None
         st.session_state.sumber_terakhir = sumber
 
-    gambar_input = st.camera_input("Arahkan kamera ke uang kertas") if sumber == "📸 Kamera Langsung" else st.file_uploader("Pilih gambar uang...", type=["jpg", "jpeg", "png"])
+    gambar_input = st.camera_input("Arahkan kamera ke uang kertas") if sumber == "Kamera Langsung" else st.file_uploader("Pilih gambar uang...", type=["jpg", "jpeg", "png"])
 
     if gambar_input is not None:
         image = Image.open(gambar_input).convert("RGB")
@@ -403,12 +404,12 @@ elif st.session_state.page == "Pindai":
             st.error(f"Prediksi kurang meyakinkan ({st.session_state.conf:.2f}%). Silakan foto ulang.")
 
     st.markdown("---")
-    st.subheader("Ringkasan Pemindaian")
+    st.write("Ringkasan Pemindaian")
     col_metrik1, col_metrik2 = st.columns(2)
     with col_metrik1:
-        st.markdown(f"<div class='metric-card'><div class='metric-title'>Total Nominal Dipindai</div><div class='metric-value' style='color: #8b5cf6;'>Rp {st.session_state.total_uang:,}</div></div>".replace(",", "."), unsafe_allow_html=True)
+        st.markdown(f"<div class='metric-card'><div class='metric-title'>Total Nominal Dipindai</div><div class='metric-value' style='color: #059669;'>Rp {st.session_state.total_uang:,}</div></div>".replace(",", "."), unsafe_allow_html=True)
     with col_metrik2:
-        st.markdown(f"<div class='metric-card'><div class='metric-title'>Jumlah Lembar Uang</div><div class='metric-value' style='color: #8b5cf6;'>{len(st.session_state.riwayat)} Lembar</div></div>", unsafe_allow_html=True)
+        st.markdown(f"<div class='metric-card'><div class='metric-title'>Jumlah Lembar Uang</div><div class='metric-value' style='color: #059669;'>{len(st.session_state.riwayat)} Lembar</div></div>", unsafe_allow_html=True)
     
     col_btn1, col_btn2 = st.columns(2)
     with col_btn1:
