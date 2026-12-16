@@ -154,7 +154,7 @@ with st.sidebar:
     st.write("Asisten digital berbasis CNN untuk tunanetra.")
     st.markdown("---")
     st.write("**Informasi Akademik**")
-    st.write("📚 Tugas Akhir Fisika A")
+    st.write("📚 Tugas Akhir Algoritma Pemrograman")
     st.write("👨‍🏫 **Dosen:**")
     st.write("Dr. Selly Feranie, M.Si")
     st.write("Lathifa Nur Ramdhania, M.Sc")
@@ -319,7 +319,7 @@ elif st.session_state.page == "Data":
 # --- HALAMAN TENTANG ---
 elif st.session_state.page == "Tentang":
     st.title("Tentang SmartMoney")
-    st.write("SmartMoney adalah proyek Tugas Akhir untuk mata kuliah Fisika A di Universitas Pendidikan Indonesia. Aplikasi ini dikembangkan untuk membantu teman-teman tunanetra dalam mengenali nominal uang kertas menggunakan teknologi Computer Vision (CNN) dan Text-to-Speech.")
+    st.write("SmartMoney adalah proyek Tugas Akhir untuk mata kulliah Algoritma Pemrograman di Universitas Pendidikan Indonesia. Aplikasi ini dikembangkan untuk membantu teman-teman tunanetra dalam mengenali nominal uang kertas menggunakan teknologi Computer Vision (CNN) dan Text-to-Speech.")
 
 # --- HALAMAN PINDAI ---
 elif st.session_state.page == "Pindai":
