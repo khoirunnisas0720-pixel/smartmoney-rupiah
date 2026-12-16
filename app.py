@@ -28,7 +28,6 @@ defaults = {
     "total_uang": 0,
     "hasil": None,
     "conf": 0,
-    "probabilitas": None,
     "audio_hasil": None,
     "hash_tercatat": [],
     "audio_instruksi": None,
@@ -40,7 +39,7 @@ for key, value in defaults.items():
         st.session_state[key] = value
 
 # =====================================
-# 3. TAMPILAN WEBSITE (TEMA HIJAU EMAS)
+# 3. TAMPILAN WEBSITE 
 # =====================================
 st.markdown("""
 <style>
@@ -142,7 +141,7 @@ def prediksi_uang(image):
     index = int(np.argmax(output))
     nominal = class_names[index]
     confidence = float(output[index] * 100)
-    return nominal, confidence, output
+    return nominal, confidence
 
 # =====================================
 # 6. SIDEBAR
@@ -309,7 +308,7 @@ elif st.session_state.page == "Data":
 elif st.session_state.page == "Tentang":
     st.write("SmartMoney adalah proyek Tugas Akhir untuk mata kuliah Algoritma Pemrograman Jurusan Fisika di Universitas Pendidikan Indonesia. Aplikasi ini dikembangkan untuk membantu teman-teman tunanetra dalam mengenali nominal uang kertas menggunakan teknologi Computer Vision (CNN) dan Text-to-Speech.")
 
-# --- HALAMAN AKADEMIK ---
+# --- HALAMAN AKADEMIK (1 KOLOM, TANPA SUB-HEADER) ---
 elif st.session_state.page == "Akademik":
     st.markdown("""
     <div class="metric-card">
@@ -342,7 +341,6 @@ elif st.session_state.page == "Pindai":
     if st.session_state.get("sumber_terakhir") != sumber:
         st.session_state.hasil = None
         st.session_state.conf = 0
-        st.session_state.probabilitas = None
         st.session_state.audio_hasil = None
         st.session_state.hash_gambar_aktif = None
         st.session_state.sumber_terakhir = sumber
@@ -358,7 +356,6 @@ elif st.session_state.page == "Pindai":
         if st.session_state.hash_gambar_aktif != current_hash:
             st.session_state.hasil = None
             st.session_state.conf = 0
-            st.session_state.probabilitas = None
             st.session_state.audio_hasil = None
             st.session_state.hash_gambar_aktif = current_hash
 
@@ -369,10 +366,9 @@ elif st.session_state.page == "Pindai":
         with col_btn:
             if st.button("PROSES DETEKSI", use_container_width=True, type="primary"):
                 with st.spinner("Menganalisis gambar..."):
-                    nominal, conf, prob = prediksi_uang(image)
+                    nominal, conf = prediksi_uang(image)
                     st.session_state.hasil = nominal
                     st.session_state.conf = conf
-                    st.session_state.probabilitas = prob
                     st.session_state.audio_hasil = None
                     
                     if conf >= 70:
@@ -400,24 +396,6 @@ elif st.session_state.page == "Pindai":
             </div>
             """.replace(",", "."), unsafe_allow_html=True)
             st.info(f"**Tips Aksesibilitas:** {fakta_uang.get(nominal, '')}")
-            
-            # --- GRAFIK DISTRIBUSI PROBABILITAS (FILTER KELAS VALID SAJA) ---
-            prob = st.session_state.probabilitas
-            if prob is not None:
-                st.markdown("### Distribusi Probabilitas Prediksi")
-                
-                valid_indices = [i for i, c in enumerate(class_names[:len(prob)]) if c.isdigit()]
-                labels_prob = [f"Rp {int(class_names[i]):,}".replace(",", ".") for i in valid_indices]
-                values_prob = [prob[i] * 100 for i in valid_indices]
-                
-                fig_prob, ax_prob = plt.subplots(figsize=(8, 4))
-                bars_prob = ax_prob.bar(labels_prob, values_prob, color="#059669")
-                ax_prob.set_ylabel("Probabilitas (%)")
-                ax_prob.set_title("Distribusi Probabilitas Tiap Nominal")
-                ax_prob.bar_label(bars_prob, fmt="%.1f%%")
-                plt.xticks(rotation=30)
-                st.pyplot(fig_prob, use_container_width=True)
-
             if st.session_state.audio_hasil:
                 st.audio(st.session_state.audio_hasil, format="audio/mp3", autoplay=True)
                 if st.button("PUTAR ULANG SUARA HASIL", type="secondary"):
@@ -449,8 +427,6 @@ elif st.session_state.page == "Pindai":
             st.session_state.total_uang = 0
             st.session_state.hash_tercatat = []
             st.session_state.hasil = None
-            st.session_state.conf = 0
-            st.session_state.probabilitas = None
             st.session_state.audio_hasil = None
             st.rerun()
 
