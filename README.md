@@ -17,7 +17,7 @@ Sistem mampu mengidentifikasi nominal uang kertas beserta informasi warna dan ko
 
 Aplikasi telah dideploy ke Streamlit Community Cloud dan dapat diakses langsung melalui browser HP maupun komputer tanpa perlu instalasi lokal pada tautan berikut:
 
-https://saskia.streamlit.app/
+https://smartmoney-saskia.streamlit.app/
 
 ## 3. IDENTITAS PENGEMBANG
 
