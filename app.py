@@ -7,6 +7,7 @@ import io
 import hashlib
 import gdown
 import os
+import json
 import matplotlib.pyplot as plt
 from collections import Counter
 
@@ -15,6 +16,7 @@ from collections import Counter
 # =====================================
 st.set_page_config(
     page_title="SmartMoney - Deteksi Uang",
+    page_icon="💵",
     layout="wide",
     initial_sidebar_state="expanded"
 )
@@ -62,6 +64,12 @@ button[kind="primary"] { background: #8b5cf6 !important; color: white !important
 .nominal-text { font-size: 60px; font-weight: 800; color: #8b5cf6; margin: 10px 0; line-height: 1.1; }
 .fakta-card { background: linear-gradient(135deg, #f5f3ff 0%, #ede9fe 100%); padding: 25px; border-radius: 15px; border-left: 6px solid #8b5cf6; margin-bottom: 15px; }
 .fakta-card h3 { color: #6d28d9; margin-top: 0; }
+
+/* Kartu Statistik dengan Ikon */
+.stat-card { display: flex; align-items: center; gap: 20px; background: white; padding: 20px; border-radius: 15px; margin-bottom: 20px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); }
+.stat-icon { font-size: 50px; }
+.stat-title { margin: 0; color: #0f172a; font-weight: 700; font-size: 20px; }
+.stat-desc { margin: 5px 0 0 0; color: #64748b; font-size: 14px; }
 </style>
 """, unsafe_allow_html=True)
 
@@ -147,23 +155,23 @@ with st.sidebar:
     st.write("Asisten digital berbasis CNN untuk tunanetra.")
     st.markdown("---")
     st.write("**Informasi Akademik**")
-    st.write("Tugas Akhir Fisika A")
-    st.write("**Dosen:**")
+    st.write("📚 Tugas Akhir Fisika A")
+    st.write("👨‍🏫 **Dosen:**")
     st.write("Dr. Selly Feranie, M.Si")
     st.write("Lathifa Nur Ramdhania, M.Sc")
-    st.write("**Universitas Pendidikan Indonesia**")
-    st.write("**Dibuat oleh:** Saskia Sabila K.")
+    st.write("🎓 **Universitas Pendidikan Indonesia**")
+    st.write("👩‍💻 **Dibuat oleh:** Saskia Sabila K.")
     st.markdown("---")
     st.write("**Navigasi**")
-    if st.button("Beranda", use_container_width=True, type="secondary"):
+    if st.button("🏠 Beranda", use_container_width=True, type="secondary"):
         st.session_state.page = "Beranda"; st.rerun()
-    if st.button("Fitur", use_container_width=True, type="secondary"):
+    if st.button("✨ Fitur", use_container_width=True, type="secondary"):
         st.session_state.page = "Fitur"; st.rerun()
-    if st.button("Edukasi", use_container_width=True, type="secondary"):
+    if st.button("💡 Edukasi", use_container_width=True, type="secondary"):
         st.session_state.page = "Edukasi"; st.rerun()
-    if st.button("Data", use_container_width=True, type="secondary"):
+    if st.button("📊 Data", use_container_width=True, type="secondary"):
         st.session_state.page = "Data"; st.rerun()
-    if st.button("Tentang", use_container_width=True, type="secondary"):
+    if st.button("ℹ️ Tentang", use_container_width=True, type="secondary"):
         st.session_state.page = "Tentang"; st.rerun()
 
 # =====================================
@@ -182,7 +190,7 @@ if st.session_state.page == "Beranda":
     """, unsafe_allow_html=True)
     col1, col2, col3 = st.columns([1, 1.5, 1])
     with col2:
-        if st.button("MULAI APLIKASI SEKARANG", use_container_width=True, type="primary"):
+        if st.button("🚀 MULAI APLIKASI SEKARANG", use_container_width=True, type="primary"):
             st.session_state.page = "Pindai"
             st.rerun()
 
@@ -197,10 +205,10 @@ elif st.session_state.page == "Fitur":
 
 # --- HALAMAN EDUKASI ---
 elif st.session_state.page == "Edukasi":
-    st.title("Fakta & Edukasi Uang Rupiah")
+    st.title("💡 Fakta & Edukasi Uang Rupiah")
     st.write("Pelajari ciri-ciri dan kode tunanetra pada uang kertas.")
     pilihan = st.selectbox("Pilih Nominal untuk melihat info & suara:", list(suara_nominal.values()))
-    if st.button("Dengarkan Info Uang Ini", type="primary"):
+    if st.button("🔊 Dengarkan Info Uang Ini", type="primary"):
         key_nominal = [k for k, v in suara_nominal.items() if v == pilihan][0]
         teks = f"{pilihan}. {deskripsi_nominal[key_nominal]}. {fakta_uang[key_nominal]}"
         audio = buat_audio(teks)
@@ -217,59 +225,117 @@ elif st.session_state.page == "Edukasi":
 
 # --- HALAMAN DATA ---
 elif st.session_state.page == "Data":
-    st.title("Statistik & Data Uang Rupiah")
+    st.title("📊 Statistik & Data Uang Rupiah")
     st.write("Visualisasi data seputar nominal uang kertas Rupiah dan hasil pemindaian.")
 
-    # --- GRAFIK 1: DISTRIBUSI DATASET ---
-    st.subheader("1. Distribusi Dataset Training")
+    # --- CARD 1: DISTRIBUSI DATASET ---
+    st.markdown("""
+    <div class="stat-card">
+        <div class="stat-icon">📊</div>
+        <div>
+            <div class="stat-title">1. Distribusi Dataset Training</div>
+            <div class="stat-desc">Grafik jumlah gambar untuk tujuh kelas nominal rupiah.</div>
+        </div>
+    </div>
+    """, unsafe_allow_html=True)
+
     nominal_ds = ["Rp 1.000", "Rp 2.000", "Rp 5.000", "Rp 10.000", "Rp 20.000", "Rp 50.000", "Rp 100.000"]
     jumlah_ds = [334, 344, 344, 344, 344, 344, 344]
-    fig1, ax1 = plt.subplots(figsize=(10, 4))
+    fig1, ax1 = plt.subplots(figsize=(8, 4))
     bars1 = ax1.bar(nominal_ds, jumlah_ds, color="#8b5cf6")
     ax1.set_ylabel("Jumlah Gambar")
     ax1.set_title("Distribusi Data Latih per Nominal Uang")
     ax1.bar_label(bars1)
     plt.xticks(rotation=30)
-    st.pyplot(fig1)
+    st.pyplot(fig1, use_container_width=True)
 
     st.markdown("---")
 
-    # --- KARTU TOTAL NOMINAL ---
-    st.subheader("2. Ringkasan Pemindaian")
+    # --- CARD 2: RINGKASAN PEMINDAIAN ---
+    st.markdown(f"""
+    <div class="stat-card">
+        <div class="stat-icon">💰</div>
+        <div>
+            <div class="stat-title">2. Ringkasan Pemindaian</div>
+            <div class="stat-desc">Total nominal uang yang berhasil dikenali.</div>
+        </div>
+    </div>
+    """, unsafe_allow_html=True)
+
     st.markdown(f"""
     <div class="metric-card" style="text-align: center;">
-        <div style="font-size: 18px; color: #64748b; font-weight: 600;">Total Seluruh Nominal Uang Berhasil Dipindai</div>
-        <div style="font-size: 42px; color: #8b5cf6; font-weight: 800; margin-top: 10px;">Rp {st.session_state.total_uang:,}</div>
+        <div style="font-size: 42px; color: #8b5cf6; font-weight: 800;">Rp {st.session_state.total_uang:,}</div>
     </div>
     """.replace(",", "."), unsafe_allow_html=True)
 
     riwayat = st.session_state.riwayat
     if len(riwayat) > 0:
         st.markdown("---")
-        st.subheader("3. Nominal Paling Sering Terdeteksi")
+        st.markdown("""
+        <div class="stat-card">
+            <div class="stat-icon">📈</div>
+            <div>
+                <div class="stat-title">3. Nominal Paling Sering Terdeteksi</div>
+                <div class="stat-desc">Diagram perbandingan frekuensi setiap nominal.</div>
+            </div>
+        </div>
+        """, unsafe_allow_html=True)
+
         hitung = Counter(riwayat)
         nominal_urut = [str(x) for x in sorted([1000, 2000, 5000, 10000, 20000, 50000, 100000])]
         label_nominal = [f"Rp {int(n):,}".replace(",", ".") for n in nominal_urut if n in hitung]
         jumlah_terdeteksi = [hitung[n] for n in nominal_urut if n in hitung]
-        
-        fig2, ax2 = plt.subplots(figsize=(10, 4))
+
+        fig2, ax2 = plt.subplots(figsize=(8, 4))
         bars2 = ax2.bar(label_nominal, jumlah_terdeteksi, color="#8b5cf6")
         ax2.set_ylabel("Jumlah Terdeteksi")
         ax2.set_title("Frekuensi Kemunculan Tiap Nominal")
         ax2.bar_label(bars2)
-        st.pyplot(fig2)
+        plt.xticks(rotation=30)
+        st.pyplot(fig2, use_container_width=True)
 
         st.markdown("---")
-        st.subheader("4. Jumlah Pemindaian Berdasarkan Urutan Scan")
+        st.markdown("""
+        <div class="stat-card">
+            <div class="stat-icon">⏳</div>
+            <div>
+                <div class="stat-title">4. Riwayat Pemindaian</div>
+                <div class="stat-desc">Grafik nominal berdasarkan urutan pemindaian.</div>
+            </div>
+        </div>
+        """, unsafe_allow_html=True)
+
         urutan = list(range(1, len(riwayat) + 1))
         nilai_scan = [int(x) for x in riwayat]
-        fig3, ax3 = plt.subplots(figsize=(10, 4))
+        fig3, ax3 = plt.subplots(figsize=(8, 4))
         ax3.plot(urutan, nilai_scan, marker='o', linestyle='-', color='#0284c7', linewidth=2)
         ax3.set_xlabel("Scan ke-")
         ax3.set_ylabel("Nominal Uang (Rupiah)")
         ax3.set_title("Riwayat Nominal Uang Tiap Pemindaian")
         ax3.grid(True, linestyle='--', alpha=0.5)
-        st.pyplot(fig3)
+        st.pyplot(fig3, use_container_width=True)
+
+        # Fitur Export/Import Data
+        st.markdown("---")
+        st.subheader("💾 Backup Data")
+        st.write("Simpan data riwayat Anda ke file JSON atau muat kembali.")
+        
+        data_export = json.dumps({
+            "riwayat": riwayat,
+            "total_uang": st.session_state.total_uang
+        })
+        st.download_button("📥 Unduh Data Riwayat (JSON)", data=data_export, file_name="riwayat_smartmoney.json", mime="application/json")
+        
+        uploaded = st.file_uploader("📤 Unggah Kembali Data JSON", type="json")
+        if uploaded is not None:
+            try:
+                data_load = json.load(uploaded)
+                st.session_state.riwayat = data_load.get("riwayat", [])
+                st.session_state.total_uang = data_load.get("total_uang", 0)
+                st.success("Data berhasil dimuat ulang!")
+                st.rerun()
+            except Exception as e:
+                st.error(f"Gagal memuat data: {e}")
     else:
         st.info("Belum ada riwayat pemindaian. Silakan lakukan pemindaian di halaman 'Pindai Uang' terlebih dahulu untuk melihat grafik.")
 
@@ -280,9 +346,9 @@ elif st.session_state.page == "Tentang":
 
 # --- HALAMAN PINDAI ---
 elif st.session_state.page == "Pindai":
-    st.title("Pindai Uang")
+    st.title("🔍 Pindai Uang")
     
-    if st.button("DENGARKAN INSTRUKSI LENGKAP", use_container_width=True, type="secondary"):
+    if st.button("🔊 DENGARKAN INSTRUKSI LENGKAP", use_container_width=True, type="secondary"):
         st.session_state.audio_instruksi = buat_audio("Selamat datang. Pilih sumber gambar, lalu tekan Proses Deteksi.")
     
     if st.session_state.audio_instruksi:
@@ -291,7 +357,6 @@ elif st.session_state.page == "Pindai":
     st.markdown("---")
     sumber = st.radio("Pilih sumber gambar:", ["📸 Kamera Langsung", "📁 Upload dari Galeri"], horizontal=True)
 
-    # RESET HASIL SETIAP GANTI SUMBER
     if st.session_state.get("sumber_terakhir") != sumber:
         st.session_state.hasil = None
         st.session_state.conf = 0
@@ -307,7 +372,6 @@ elif st.session_state.page == "Pindai":
         img_bytes = gambar_input.getvalue()
         current_hash = hashlib.md5(img_bytes).hexdigest()
 
-        # RESET HASIL JIKA GAMBAR BERUBAH
         if st.session_state.hash_gambar_aktif != current_hash:
             st.session_state.hasil = None
             st.session_state.conf = 0
@@ -319,7 +383,7 @@ elif st.session_state.page == "Pindai":
             st.image(image, caption="Gambar yang dipindai", use_container_width=True)
             
         with col_btn:
-            if st.button("PROSES DETEKSI", use_container_width=True, type="primary"):
+            if st.button("🚀 PROSES DETEKSI", use_container_width=True, type="primary"):
                 with st.spinner("Menganalisis gambar..."):
                     nominal, conf = prediksi_uang(image)
                     st.session_state.hasil = nominal
@@ -350,7 +414,7 @@ elif st.session_state.page == "Pindai":
                 <p style="font-size: 18px; color: #0f172a; font-weight: 600;">{deskripsi_nominal.get(nominal, '')}</p>
             </div>
             """.replace(",", "."), unsafe_allow_html=True)
-            st.info(f"**Tips Aksesibilitas:** {fakta_uang.get(nominal, '')}")
+            st.info(f"💡 **Tips Aksesibilitas:** {fakta_uang.get(nominal, '')}")
             if st.session_state.audio_hasil:
                 st.audio(st.session_state.audio_hasil, format="audio/mp3", autoplay=True)
                 if st.button("🔊 PUTAR ULANG SUARA HASIL", type="secondary"):
@@ -359,7 +423,7 @@ elif st.session_state.page == "Pindai":
             st.error(f"Prediksi kurang meyakinkan ({st.session_state.conf:.2f}%). Silakan foto ulang.")
 
     st.markdown("---")
-    st.subheader("Ringkasan Pemindaian")
+    st.subheader("💰 Ringkasan Pemindaian")
     col_metrik1, col_metrik2 = st.columns(2)
     with col_metrik1:
         st.markdown(f"<div class='metric-card'><div class='metric-title'>Total Nominal Dipindai</div><div class='metric-value' style='color: #8b5cf6;'>Rp {st.session_state.total_uang:,}</div></div>".replace(",", "."), unsafe_allow_html=True)
@@ -368,7 +432,7 @@ elif st.session_state.page == "Pindai":
     
     col_btn1, col_btn2 = st.columns(2)
     with col_btn1:
-        if st.button("BACAKAN TOTAL RIWAYAT", use_container_width=True, type="primary"):
+        if st.button("🔊 BACAKAN TOTAL RIWAYAT", use_container_width=True, type="primary"):
             if len(st.session_state.riwayat) > 0:
                 teks = f"Total uang yang berhasil Anda pindai adalah {len(st.session_state.riwayat)} lembar. Dengan total nominal Rp {st.session_state.total_uang:,}."
                 audio = buat_audio(teks.replace(",", "."))
@@ -377,7 +441,7 @@ elif st.session_state.page == "Pindai":
                 audio = buat_audio("Belum ada uang yang dipindai.")
                 if audio: st.audio(audio, format="audio/mp3", autoplay=True)
     with col_btn2:
-        if st.button("Hapus Semua Riwayat", use_container_width=True, type="secondary"):
+        if st.button("🗑️ Hapus Semua Riwayat", use_container_width=True, type="secondary"):
             st.session_state.riwayat = []
             st.session_state.total_uang = 0
             st.session_state.hash_tercatat = []
