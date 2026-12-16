@@ -1,3 +1,4 @@
+import matplotlib.pyplot as plt
 import streamlit as st
 import tensorflow as tf
 import numpy as np
@@ -288,6 +289,23 @@ elif st.session_state.page == "Edukasi":
             <p><b>Fakta Aksesibilitas:</b> {fakta_uang[k]}</p>
         </div>
         """, unsafe_allow_html=True)
+    
+    st.subheader("Distribusi Dataset Training")
+    st.write("Jumlah gambar uang per nominal yang digunakan untuk melatih model CNN.")
+    
+    nominal = [
+    "Rp 1.000", "Rp 2.000", "Rp 5.000", "Rp 10.000",
+    "Rp 20.000", "Rp 50.000", "Rp 100.000"
+    ]
+    jumlah = [334, 344, 344, 344, 344, 344, 344]
+    
+    fig, ax = plt.subplots(figsize=(10, 4))
+    bars = ax.bar(nominal, jumlah, color="#8b5cf6")
+    ax.set_ylabel("Jumlah Gambar")
+    ax.set_title("Distribusi Data Latih per Nominal Uang")
+    ax.bar_label(bars)
+    plt.xticks(rotation=30)
+    st.pyplot(fig)
 
 # --- HALAMAN TENTANG ---
 elif st.session_state.page == "Tentang":
